@@ -600,7 +600,7 @@
 
 /* Override rules for active/inactive view toggling via JS */
 .bot-dashboard .main__run-strategy-wrapper {
-    z-index: 10;
+    z-index: 50;
 }
 
 /* Hide workspace blockly div when dashboard is active */
@@ -1041,4 +1041,116 @@
     background-image: radial-gradient(rgba(168, 85, 247, 0.08) 1.5px, transparent 1.5px);
     background-size: 28px 28px;
     background-position: center;
+}
+
+/* Desktop Run Panel Header (Run button on drawer top) */
+@media (min-width: 1280px) {
+    .bot-dashboard .run-panel__container {
+        position: fixed !important;
+        top: 9.6rem !important;
+        bottom: 2.4rem !important;
+        right: 0 !important;
+        left: auto !important;
+        height: calc(100vh - 12rem) !important;
+        margin-top: 0 !important;
+        z-index: 50 !important;
+    }
+
+    .bot-dashboard .run-panel__container:not(.dc-drawer--open):not(.run-panel__container--tour-active) {
+        transform: translateX(35rem) !important;
+    }
+
+    .bot-dashboard .run-panel__container.dc-drawer--open,
+    .bot-dashboard .run-panel__container.run-panel__container--tour-active {
+        transform: translateX(0) !important;
+    }
+
+    .run-panel__container .dc-drawer__container {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100% !important;
+        min-height: 0 !important;
+    }
+
+    .run-panel__container .dc-drawer__header {
+        flex-shrink: 0 !important;
+        line-height: normal;
+        font-size: initial;
+        font-weight: 400;
+        padding: 0.8rem 1.2rem;
+        box-sizing: border-box;
+    }
+
+    .run-panel__desktop-header {
+        width: 100%;
+        display: flex;
+        align-items: center;
+    }
+
+    .run-panel__desktop-header .animation__wrapper {
+        width: 100%;
+        height: 4rem;
+    }
+
+    .run-panel__desktop-header .animation__container {
+        flex: 1;
+        min-width: 0;
+        background-color: var(--general-main-1);
+    }
+
+    .run-panel__desktop-header .animation__execution-mode {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .run-panel__container .dc-drawer__content.run-panel__content {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        overflow: hidden !important;
+    }
+
+    .run-panel__container .run-panel__content > .dc-tabs {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+    }
+
+    .run-panel__container .run-panel__content > .dc-tabs > .dc-tabs__list {
+        flex-shrink: 0 !important;
+        position: static !important;
+    }
+
+    .run-panel__container .run-panel__content > .dc-tabs > .dc-tabs__content {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        margin-top: 0 !important;
+        overflow-y: auto !important;
+    }
+
+    .run-panel__container .run-panel-tab__content {
+        height: 100% !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+    }
+
+    .run-panel__container .run-panel__stat {
+        flex-shrink: 0 !important;
+        width: 100% !important;
+        position: static !important;
+        margin: 0 !important;
+    }
+
+    .run-panel__container .dc-drawer__footer {
+        flex-shrink: 0 !important;
+    }
+
+    .run-panel__container .run-panel__footer-button {
+        margin: 0.8rem 1.6rem !important;
+        width: calc(100% - 3.2rem) !important;
+    }
 }

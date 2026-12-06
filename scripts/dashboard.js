@@ -275,6 +275,8 @@
     }
 
     function updateSimulationAccountLabel() {
+        if (!isSimulationAccount() && simulationLabelNodes.size === 0) return;
+
         const switcherRoots = document.querySelectorAll('[class*="account-switcher"], [data-testid*="account-switcher"], [data-testid*="popover_wrapper"], .dc-popover');
         const walkerOptions = { whatToShow: NodeFilter.SHOW_TEXT };
 
@@ -549,7 +551,6 @@
             }
         }, true);
         const checkForCompletion = () => {
-            const completionNode = findVisibleCompletionNode();
             const stopButton = document.querySelector('.animation__stop-button, [class*="stop-button"]');
             const isRunning = Boolean(stopButton && isVisible(stopButton) && !stopButton.disabled);
             if (isRunning && !wasRunning) {
@@ -558,7 +559,9 @@
                 wasRunning = true;
             }
 
-            if (!completionNode || (!wasRunning && !lastCompletionText)) return;
+            if (!wasRunning && !lastCompletionText) return;
+            const completionNode = findVisibleCompletionNode();
+            if (!completionNode) return;
             const completionText = completionNode.textContent.trim();
             if (completionText === lastCompletionText) return;
             lastCompletionText = completionText;
@@ -567,8 +570,6 @@
             showSessionResult(popup, completionText);
         };
 
-        const observer = new MutationObserver(checkForCompletion);
-        observer.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class', 'style'] });
         setInterval(checkForCompletion, 1000);
 
         function waitForSessionAmount(resultPopup, completionText, attempt) {
@@ -582,7 +583,7 @@
     }
 
     function findVisibleCompletionNode() {
-        return Array.from(document.querySelectorAll('body *')).find((element) => {
+        return Array.from(document.querySelectorAll('.run-panel *, .dc-toast *, .Toastify *, .dc-dialog *, [role="alert"] *')).find((element) => {
             if (element.children.length > 0 || !isVisible(element)) return false;
             const text = element.textContent.trim();
             return /Session Completed!!!|Stop Loss Hit/i.test(text);
@@ -610,7 +611,7 @@
     }
 
     function findSessionAmount() {
-        const labels = Array.from(document.querySelectorAll('body *')).filter((element) => {
+        const labels = Array.from(document.querySelectorAll('.run-panel__stat *, .run-panel *')).filter((element) => {
             return element.children.length === 0 && isVisible(element) && /^total\s+profit\/?loss:?$/i.test(element.textContent.trim());
         });
         const amountPattern = /[+-]?\s*(?:[$€£]\s*)?\d[\d,]*(?:\.\d{1,2})?\s*(?:USD|EUR|GBP)?/i;

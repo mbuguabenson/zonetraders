@@ -3,7 +3,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!api/|static/|images/|assets/|translations/|.*\\..*).*)",
+      "source": "/((?!static/|images/|assets/|api/|translations/|favicon\\.ico|service-worker\\.js).*)",
       "destination": "/index.html"
     }
   ]

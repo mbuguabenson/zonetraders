@@ -17336,20 +17336,7 @@ Based on last ${r} digits`,
             () => window.removeEventListener(o, t)
           );
         },
-        h = async () => {
-          let e;
-          await c();
-          try {
-            e = await s.listDocuments(i.Eo, i.nC);
-          } catch (e) {
-            throw u(e);
-          }
-          let t = ((null == e ? void 0 : e.documents) ?? [])
-            .map((e) => _(e))
-            .filter((e) => !!e)
-            .sort((e, t) => e.loginid.localeCompare(t.loginid));
-          return (b(t), t);
-        },
+        h = async () => p(),
         v = async (e, t) => {
           let n;
           await c();
@@ -26753,71 +26740,85 @@ Based on last ${r} digits`,
                   });
                 }
                 (M.api_base.api
-                  .getSettings()
-                  .then((e) => {
-                    var t, a, i, l, o, r;
-                    if (
-                      (null == h || h.setAccountSettings(e.get_settings), w)
-                    ) {
-                      let t = {
-                        loginid: (null == x ? void 0 : x.loginid) || m,
-                        email:
-                          (null === (a = e.get_settings) || void 0 === a
-                            ? void 0
-                            : a.email) || "",
-                        currency: null == h ? void 0 : h.currency,
-                        residence:
-                          (null === (i = e.get_settings) || void 0 === i
-                            ? void 0
-                            : i.country_code) || "",
-                        first_name:
-                          (null === (l = e.get_settings) || void 0 === l
-                            ? void 0
-                            : l.first_name) || "",
-                        last_name:
-                          (null === (o = e.get_settings) || void 0 === o
-                            ? void 0
-                            : o.last_name) || "",
-                        preferred_language:
-                          (null === (r = e.get_settings) || void 0 === r
-                            ? void 0
-                            : r.preferred_language) || "",
-                        user_id:
-                          (M.api_base.account_info &&
-                            "object" == typeof M.api_base.account_info &&
-                            "user_id" in M.api_base.account_info
-                            ? M.api_base.account_info.user_id
-                            : null) || m,
-                      };
-                      s.Z.set("client_information", JSON.stringify(t), {
-                        domain: n,
-                      });
-                    }
-                    M.api_base.api
-                      .landingCompany({
-                        landing_company:
-                          null === (t = e.get_settings) || void 0 === t
-                            ? void 0
-                            : t.country_code,
-                      })
+                  ? (M.api_base.api
+                      .getSettings()
                       .then((e) => {
-                        null == h || h.setLandingCompany(e.landing_company);
+                        var t, a, i, l, o, r;
+                        if (
+                          (null == h || h.setAccountSettings(e.get_settings), w)
+                        ) {
+                          let t = {
+                            loginid: (null == x ? void 0 : x.loginid) || m,
+                            email:
+                              (null === (a = e.get_settings) || void 0 === a
+                                ? void 0
+                                : a.email) || "",
+                            currency: null == h ? void 0 : h.currency,
+                            residence:
+                              (null === (i = e.get_settings) || void 0 === i
+                                ? void 0
+                                : i.country_code) || "",
+                            first_name:
+                              (null === (l = e.get_settings) || void 0 === l
+                                ? void 0
+                                : l.first_name) || "",
+                            last_name:
+                              (null === (o = e.get_settings) || void 0 === o
+                                ? void 0
+                                : o.last_name) || "",
+                            preferred_language:
+                              (null === (r = e.get_settings) || void 0 === r
+                                ? void 0
+                                : r.preferred_language) || "",
+                            user_id:
+                              (M.api_base.account_info &&
+                                "object" == typeof M.api_base.account_info &&
+                                "user_id" in M.api_base.account_info
+                                ? M.api_base.account_info.user_id
+                                : null) || m,
+                          };
+                          s.Z.set("client_information", JSON.stringify(t), {
+                            domain: n,
+                          });
+                        }
+                        M.api_base.api
+                          .landingCompany({
+                            landing_company:
+                              null === (t = e.get_settings) || void 0 === t
+                                ? void 0
+                                : t.country_code,
+                          })
+                          .then((e) => {
+                            null == h || h.setLandingCompany(e.landing_company);
+                          })
+                          .catch((e) => {
+                            (console.warn("Landing company fetch failed.", e),
+                              null == h ||
+                                h.setLandingCompany(h.landing_companies || {}));
+                          });
                       })
-                      .catch((e) => {
-                        console.warn("Landing company fetch failed.", e);
-                      });
-                  })
-                  .catch((e) => {
-                    console.warn("Account settings fetch failed.", e);
-                  }),
-                  M.api_base.api
-                    .getAccountStatus()
-                    .then((e) => {
-                      null == h || h.setAccountStatus(e.get_account_status);
-                    })
-                    .catch((e) => {
-                      console.warn("Account status fetch failed.", e);
-                    }));
+                      .catch(() => {
+                        (null == h ||
+                          h.setAccountSettings(h.account_settings || {}),
+                          null == h ||
+                            h.setLandingCompany(h.landing_companies || {}));
+                      }),
+                    M.api_base.api
+                      .getAccountStatus()
+                      .then((e) => {
+                        null == h || h.setAccountStatus(e.get_account_status);
+                      })
+                      .catch(() => {
+                        null == h ||
+                          h.setAccountStatus(
+                            h.account_status || { status: [] },
+                          );
+                      }))
+                  : (null == h || h.setAccountSettings(h.account_settings || {}),
+                    null == h ||
+                      h.setLandingCompany(h.landing_companies || {}),
+                    null == h ||
+                      h.setAccountStatus(h.account_status || { status: [] })));
               }
             }, [a, l, h, w, null == x ? void 0 : x.loginid, m, n]),
             (0, i.jsx)(i.Fragment, { children: t })
@@ -28124,13 +28125,7 @@ Based on last ${r} digits`,
               (u = new a.mR(c)),
               (m = new a.Lg(c)),
               { account: u, databases: m }),
-        h = async (e) => {
-          try {
-            await e.get();
-          } catch {
-            await e.createAnonymousSession();
-          }
-        },
+        h = async () => !1,
         v = (e) =>
           e.replace(/[^A-Za-z0-9._-]/g, "_").slice(0, 36) || a.ID.unique(),
         y = (e) => (null == e ? void 0 : e.trim().toLowerCase()) || "",
@@ -28243,7 +28238,7 @@ Based on last ${r} digits`,
             l = f(i),
             o = { name: T(e), email: t, domain: n, status: e.status || N() },
             s = g(n, t);
-          await h(l.account);
+          if (!(await h(l.account))) return;
           let r = s;
           try {
             var d;
