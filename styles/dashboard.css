@@ -1200,6 +1200,20 @@
         min-height: 0 !important;
         margin-top: 0 !important;
         overflow: hidden !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1), max-width 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+
+    .bot-dashboard:has(.run-panel__container.dc-drawer--open) .main__container > .dc-tabs > .dc-tabs__content--main__tabs,
+    .bot-dashboard:has(.run-panel__container.run-panel__container--tour-active) .main__container > .dc-tabs > .dc-tabs__content--main__tabs {
+        width: calc(100vw - 38.2rem) !important;
+        max-width: calc(100vw - 38.2rem) !important;
+    }
+
+    .bot-dashboard:has(.run-panel__container.dc-drawer--open) .dashboard__chart-wrapper--expanded {
+        width: 100% !important;
     }
 
     .bot-dashboard .run-panel__container {
