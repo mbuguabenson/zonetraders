@@ -2353,19 +2353,19 @@
         r = "force_legacy_oauth_flow",
         d = {
           localhost: {
-            legacy_app_id: "359xgZMJ7fcSTO5VbjG58",
+            legacy_app_id: "121856",
             new_app_id: "359xgZMJ7fcSTO5VbjG58",
           },
           "127.0.0.1": {
-            legacy_app_id: "359xgZMJ7fcSTO5VbjG58",
+            legacy_app_id: "121856",
             new_app_id: "359xgZMJ7fcSTO5VbjG58",
           },
           "zonetraders.com": {
-            legacy_app_id: "359xgZMJ7fcSTO5VbjG58",
+            legacy_app_id: "121856",
             new_app_id: "359xgZMJ7fcSTO5VbjG58",
           },
           "www.zonetraders.com": {
-            legacy_app_id: "359xgZMJ7fcSTO5VbjG58",
+            legacy_app_id: "121856",
             new_app_id: "359xgZMJ7fcSTO5VbjG58",
           },
           "naotraders.com": {
@@ -2425,12 +2425,12 @@
         p = () => {
           var e;
           return l()
-            ? s.STAGING
+            ? "121856"
             : k() || y()
-              ? s.LOCALHOST
+              ? "121856"
               : ((null === (e = _()) || void 0 === e
                 ? void 0
-                : e.legacy_app_id) ?? s.PRODUCTION);
+                : e.legacy_app_id) ?? "121856");
         },
         b = () => (
           sessionStorage.removeItem(r),
@@ -4907,11 +4907,11 @@
                           children: [
                             (0, i.jsx)("span", {
                               className: "cl__logo-db",
-                              children: "Nao",
+                              children: "Zone",
                             }),
                             (0, i.jsx)("span", {
                               className: "cl__logo-traders",
-                              children: "Trades",
+                              children: "Traders",
                             }),
                           ],
                         }),
@@ -4941,7 +4941,7 @@
                       children: [
                         (0, i.jsx)("h2", {
                           className: "cl__welcome-title",
-                          children: "Welcome to NaoTraders",
+                          children: "Welcome to Zonetraders",
                         }),
                         (0, i.jsx)("p", {
                           className: "cl__welcome-sub",
@@ -8520,12 +8520,18 @@
                   (0, J.LJ)({ accountID: t, ...i }),
                   !this.isSold)
               ) {
-                this.store.dispatch(z());
+                !this._bulkHoldDispatch && this.store.dispatch(z());
                 return;
               }
+              let h = i && i.contract_id ? String(i.contract_id) : "";
+              this._bulkContractIds && h && this._bulkContractIds.delete(h);
+              let p = !!(
+                this._bulkPendingBuys > 0 ||
+                (this._bulkContractIds && this._bulkContractIds.size > 0)
+              );
               if (
-                ((this.contractId = ""),
-                  clearTimeout(this.transaction_recovery_timeout),
+                ((this.contractId = p && this._bulkContractIds && this._bulkContractIds.size > 0 ? String([...this._bulkContractIds][0]) : ""),
+                  !p && clearTimeout(this.transaction_recovery_timeout),
                   this.updateTotals(i),
                   (0, J.x_)({
                     id: "contract.sold",
@@ -8535,7 +8541,7 @@
                         : n.sell,
                     contract: i,
                   }),
-                  this.resolveAfterPurchase(),
+                  !p && this.resolveAfterPurchase(),
                   (this._fastClosedContractId = null),
                   a &&
                   s.GL.vh_variables.vh_official &&
@@ -8544,7 +8550,7 @@
                 let { sell_price: e, buy_price: t, currency: n } = i;
                 (0, u.bfN)(Number(e) - Number(t), n) > 0 ? ea() : en();
               }
-              this.store.dispatch($());
+              !p && !this._bulkHoldDispatch && this.store.dispatch($());
             }
             observeOpenContract() {
               if (!d.DO.api) return;
@@ -8579,17 +8585,22 @@
                         ...e,
                       }),
                       this.isSold
-                        ? ((this.contractId = ""),
-                          clearTimeout(this.transaction_recovery_timeout),
-                          this.updateTotals(e),
-                          (0, J.x_)({
-                            id: "contract.sold",
-                            data: e.transaction_ids.sell,
-                            contract: e,
-                          }),
-                          this.afterPromise && this.afterPromise(),
-                          this.store.dispatch($()))
-                        : this.store.dispatch(z()));
+                        ? (() => {
+                            let h = e && e.contract_id ? String(e.contract_id) : "";
+                            this._bulkContractIds && h && this._bulkContractIds.delete(h);
+                            let p = !!(this._bulkPendingBuys > 0 || (this._bulkContractIds && this._bulkContractIds.size > 0));
+                            this.contractId = p && this._bulkContractIds && this._bulkContractIds.size > 0 ? String([...this._bulkContractIds][0]) : "";
+                            !p && clearTimeout(this.transaction_recovery_timeout);
+                            this.updateTotals(e);
+                            (0, J.x_)({
+                              id: "contract.sold",
+                              data: e.transaction_ids.sell,
+                              contract: e,
+                            });
+                            !p && this.afterPromise && this.afterPromise();
+                            !p && !this._bulkHoldDispatch && this.store.dispatch($());
+                          })()
+                        : !this._bulkHoldDispatch && this.store.dispatch(z()));
                 }
               });
               this.trackMainApiSubscription
@@ -8621,25 +8632,28 @@
                       (0, J.LJ)({ accountID: d.PL.account_info.loginid, ...e }),
                       this.isSold)
                   ) {
+                    let h = e && e.contract_id ? String(e.contract_id) : "";
+                    this._bulkContractIds && h && this._bulkContractIds.delete(h);
+                    let p = !!(this._bulkPendingBuys > 0 || (this._bulkContractIds && this._bulkContractIds.size > 0));
+                    this.contractId = p && this._bulkContractIds && this._bulkContractIds.size > 0 ? String([...this._bulkContractIds][0]) : "";
+                    !p && clearTimeout(this.transaction_recovery_timeout);
+                    this.updateTotals(e);
+                    (0, J.x_)({
+                      id: "contract.sold",
+                      data: e.transaction_ids.sell,
+                      contract: e,
+                    });
+                    !p && this.afterPromise && this.afterPromise();
                     if (
-                      ((this.contractId = ""),
-                        clearTimeout(this.transaction_recovery_timeout),
-                        this.updateTotals(e),
-                        (0, J.x_)({
-                          id: "contract.sold",
-                          data: e.transaction_ids.sell,
-                          contract: e,
-                        }),
-                        this.afterPromise && this.afterPromise(),
-                        s.GL.vh_variables.vh_official &&
-                        s.GL.vh_variables.is_enabled)
+                      s.GL.vh_variables.vh_official &&
+                      s.GL.vh_variables.is_enabled
                     ) {
                       let { sell_price: t, buy_price: n, currency: a } = e,
                         i = (0, u.bfN)(Number(t) - Number(n), a);
                       i > 0 ? ea() : en();
                     }
-                    this.store.dispatch($());
-                  } else this.store.dispatch(z());
+                    !p && !this._bulkHoldDispatch && this.store.dispatch($());
+                  } else !this._bulkHoldDispatch && this.store.dispatch(z());
                 }
               });
               d.PL.pushSubscription(e);
@@ -8662,7 +8676,10 @@
                 (this.hasEntryTick = !!i));
             }
             expectedContractId(e) {
-              return this.sameContractId(this.contractId, e);
+              return (
+                this.sameContractId(this.contractId, e) ||
+                !!(this._bulkContractIds && e && this._bulkContractIds.has(String(e)))
+              );
             }
             getSellPrice() {
               let {
@@ -8711,10 +8728,6 @@
                 (this.ensureMainApiObserved(),
                   r.GL.vh_variables.is_enabled &&
                   (e.amount = r.GL.vh_variables.stake),
-                  (null === (t = r.GL.multiple_contracts) || void 0 === t
-                    ? void 0
-                    : t.is_active) &&
-                  (e.amount = e.amount * r.GL.multiple_contracts.count),
                   !!this.isNewTradeOption(e) || !this.hasFreshProposal(5e3))
               )
                 if (
@@ -9120,16 +9133,18 @@
               let { buy: o } = e,
                 { buy_contract_for_multiple_accounts: s } = e;
               (s && (o = s.result[0]),
-                !(null === (a = r.GL.multiple_contracts) || void 0 === a
-                  ? void 0
-                  : a.is_active) &&
                 (0, J.x_)({
                   id: "contract.purchase_received",
                   data: o.transaction_id,
                   buy: o,
                 }),
+                null !== (a = r.GL.multiple_contracts) &&
+                void 0 !== a &&
+                a.is_active &&
+                o.contract_id &&
+                ((this._bulkContractIds || (this._bulkContractIds = new Set())).add(String(o.contract_id))),
                 (this.contractId = o.contract_id),
-                this.store.dispatch(K()),
+                !this._bulkHoldDispatch && this.store.dispatch(K()),
                 !n &&
                 o.contract_id &&
                 Number.isFinite(Number(o.contract_id)) &&
@@ -9143,9 +9158,7 @@
                   })
                   .catch(() => null),
                 this.is_proposal_subscription_required &&
-                !(null === (i = r.GL.multiple_contracts) || void 0 === i
-                  ? void 0
-                  : i.is_active) &&
+                !this._bulkHoldDispatch &&
                 (n
                   ? this.renewProposalsOnPurchaseVH()
                   : this.renewProposalsOnPurchase()),
@@ -9154,9 +9167,6 @@
                   longcode: o.longcode,
                   transaction_id: o.transaction_id,
                 }),
-                !(null === (l = r.GL.multiple_contracts) || void 0 === l
-                  ? void 0
-                  : l.is_active) &&
                 (0, J.um)({
                   accountID: this.accountInfo.loginid,
                   totalRuns: this.updateAndReturnTotalRuns(),
@@ -9374,27 +9384,78 @@
                 return null;
               }
             }
-            multiplePurchase(e, t) {
+            async multiplePurchase(e, t) {
+              var i, l, o, s;
               let n =
                 arguments.length > 2 && void 0 !== arguments[2]
                   ? arguments[2]
                   : null;
               if (this.store.getState().scope !== O) return Promise.resolve();
               let a = Math.min(Math.max(parseInt(t, 10) || 1, 1), 50);
-              return a <= 1
-                ? this.purchase(e, n)
-                : ((r.GL.multiple_contracts = { is_active: !0, count: a }),
-                  Promise.all(
-                    Array(a)
-                      .fill()
-                      .map(() => this.purchase(e, n)),
-                  )
-                    .then(
-                      (e) => ((r.GL.multiple_contracts.is_active = !1), e),
-                    )
-                    .catch((e) => {
-                      throw ((r.GL.multiple_contracts.is_active = !1), e);
-                    }));
+              if (a <= 1) return this.purchase(e, n);
+              let d = !r.GL.vh_variables.is_enabled &&
+                !(r.GL.copy_trading.is_active && !(0, g.aZ)()) &&
+                !r.GL.demo_copy_trading.is_active &&
+                "payout" !== (null === (i = this.tradeOptions) || void 0 === i ? void 0 : i.basis);
+              ((r.GL.multiple_contracts = { is_active: !0, count: a }),
+                (this._bulkHoldDispatch = !0),
+                (this._bulkPendingBuys = a),
+                (this._bulkContractIds = new Set()),
+                (0, J.x_)({
+                  id: "contract.purchase_sent",
+                  data: Number((null === (l = this.tradeOptions) || void 0 === l ? void 0 : l.amount) || 0) * a,
+                }));
+              try {
+                let c = await Promise.allSettled(
+                  Array.from({ length: a }, (t, i) =>
+                    d
+                      ? this.directPurchase(e, n)
+                      : i === 0
+                        ? this.purchase(e, n)
+                        : this.purchaseWithFreshProposal(e, n),
+                  ),
+                );
+                let u = c.filter((e) => "fulfilled" === e.status).map((e) => e.value),
+                  m = c.find((e) => "rejected" === e.status);
+                if (0 === u.length && m) throw m.reason;
+                return u;
+              } finally {
+                ((this._bulkPendingBuys = 0),
+                  (this._bulkHoldDispatch = !1),
+                  (r.GL.multiple_contracts.is_active = !1));
+                let _ = !!(this._bulkContractIds && this._bulkContractIds.size > 0);
+                (_
+                  ? (this.store.dispatch(K()),
+                    this.is_proposal_subscription_required &&
+                    (null !== (o = r.GL.vh_variables) && void 0 !== o && o.is_enabled
+                      ? this.renewProposalsOnPurchaseVH()
+                      : this.renewProposalsOnPurchase()))
+                  : this.contractId &&
+                    ((this.contractId = ""),
+                    this.resolveAfterPurchase(),
+                    this.store.dispatch($())));
+              }
+            }
+            async purchaseWithFreshProposal(e, t = null) {
+              if (this.store.getState().scope !== O) return Promise.resolve();
+              let n = r.GL.vh_variables.is_enabled,
+                a = n
+                  ? this.vhProposalTemplates
+                  : this.proposal_templates ||
+                    (0, T.pH)(
+                      { ...this.options, ...this.tradeOptions },
+                      this.getPurchaseReference(),
+                    ),
+                i = a.find((t) => t.contract_type === e) || a[0],
+                l = n ? d.PL.api : d.DO.api;
+              if (!i || !l) return this.purchase(e, t);
+              let o = await l.send(i);
+              if (!o || !o.proposal || !o.proposal.id)
+                return this.purchase(e, t);
+              let s = await (0, T.l6)(() =>
+                l.send({ buy: o.proposal.id, price: o.proposal.ask_price }),
+              );
+              return (this.onPurchaseSuccess(s, e, n), s);
             }
             constructor(...e) {
               (super(...e),
@@ -11150,7 +11211,8 @@ Based on last ${r} digits`,
           let e,
             t = to(),
             n = e4(t),
-            a = {};
+            a = {},
+            pWait = !1;
           t.observer.register("REVERT", (e) =>
             i("before" === e ? t.beforeState : t.duringState),
           );
@@ -11158,7 +11220,21 @@ Based on last ${r} digits`,
             (a.restoreStateSnapshot(e), (a.paused_ = !1), l());
           }
           function l() {
-            (t.stopped || !a.run()) && e(a.pseudoToNative(a.value));
+            if (t.stopped) return;
+            if (f.P.is_bot_paused) {
+              if (!pWait) {
+                pWait = !0;
+                f.P.register(
+                  "bot.resume",
+                  () => {
+                    ((pWait = !1), l());
+                  },
+                  !0,
+                );
+              }
+              return;
+            }
+            !a.run() && e(a.pseudoToNative(a.value));
           }
           function o(e, n) {
             let a = function () {
@@ -11221,6 +11297,7 @@ Based on last ${r} digits`,
                 }),
               ),
               e.setProperty(m, "purchase", o(e, l.purchase)),
+              e.setProperty(m, "multiplePurchase", o(e, l.multiplePurchase)),
               e.setProperty(m, "sellAtMarket", o(e, l.sellAtMarket)),
               e.setProperty(i, "Bot", m),
               e.setProperty(
@@ -11289,6 +11366,8 @@ Based on last ${r} digits`,
               try {
                 ((t.stopped = !0),
                   (t.is_error_triggered = !1),
+                  (f.P.is_bot_paused = !1),
+                  f.P.emit("bot.resume"),
                   f.P.emit("bot.stop"));
                 let { ticksService: a } = t;
                 (d.DO.clearSubscriptions(),
@@ -16720,7 +16799,8 @@ Based on last ${r} digits`,
         i = n("90630"),
         l = n("79907"),
         o = n("44136"),
-        s = n("76052");
+        s = n("76052"),
+        m = n("66175");
       let r = new (class e {
         async subscribe(e, t) {
           if (this.isDestroyed)
@@ -16739,47 +16819,44 @@ Based on last ${r} digits`,
             console.log(
               `Subscribing to balance for token: ${e.substring(0, 8)}...`,
             );
-            let n = (0, s.wL)();
-            await new Promise((e, t) => {
-              let a = setTimeout(() => t(Error("Connection timeout")), 1e4);
-              (n.onOpen(() => {
-                (clearTimeout(a), e());
-              }),
-                n.onClose(() => {
-                  (clearTimeout(a), t(Error("Connection closed")));
-                }));
-            });
-            let a = await n.authorize(e);
-            if (a.error)
-              return (console.error("Authorization failed:", a.error), !1);
-            let i = await n.send({
-              balance: 1,
-              subscribe: 1,
-              account: "all",
-            });
-            if (i.error)
-              return (
-                console.error("Balance subscription failed:", i.error),
-                !1
+            let a = m.jf2.REST_BASE_URL || "https://api.derivws.com",
+              i = m.jf2.APP_ID || "359xgZMJ7fcSTO5VbjG58",
+              l = await fetch(
+                `${a}/trading/v1/options/accounts/${encodeURIComponent(t)}/otp`,
+                {
+                  method: "POST",
+                  headers: {
+                    Authorization: `Bearer ${e}`,
+                    "Deriv-App-ID": i,
+                    "Content-Type": "application/json",
+                  },
+                  body: "{}",
+                },
               );
-            let l = n.onMessage().subscribe((n) => {
-              let { data: a } = n;
-              "balance" === a.msg_type &&
-                a.balance &&
-                this.handleBalanceUpdate(e, a.balance, t);
-            });
+            if (!l.ok) return !1;
+            let o = await l.json(),
+              s =
+                (null == o || !o.data ? void 0 : o.data.url) ||
+                (null == o ? void 0 : o.url);
+            if (!s) return !1;
+            let r = new WebSocket(s);
+            ((r.onopen = () => {
+              r.send(JSON.stringify({ balance: 1, subscribe: 1 }));
+            }),
+              (r.onmessage = (n) => {
+                try {
+                  let a = JSON.parse(n.data);
+                  "balance" === a.msg_type &&
+                    a.balance &&
+                    this.handleBalanceUpdate(e, a.balance, t);
+                } catch { }
+              }));
             return (
               this.subscriptions.set(e, {
-                api: n,
-                subscription: i,
-                messageSubscription: l,
+                api: { disconnect: () => r.close(), send: () => Promise.resolve() },
+                subscription: null,
+                messageSubscription: null,
                 loginid: t,
-              }),
-              a.authorize &&
-              this.updateBalanceCache(e, {
-                balance: a.authorize.balance || 0,
-                currency: a.authorize.currency || "USD",
-                loginid: a.authorize.loginid || t,
               }),
               console.log(
                 `Successfully subscribed to balance for token: ${e.substring(0, 8)}...`,
@@ -16927,26 +17004,68 @@ Based on last ${r} digits`,
             let t = this.validateToken(e);
             if (!t.isValid) throw Error(t.error);
             try {
-              let { authorize: e, error: n } = await l.hL.authorize_3(
-                t.token,
-              );
-              if (n) throw Error(`Authorization failed: ${n.toString()}`);
-              if (!e) throw Error("Authorization response is empty");
+              let e = m.jf2.REST_BASE_URL || "https://api.derivws.com",
+                n = m.jf2.APP_ID || "359xgZMJ7fcSTO5VbjG58",
+                a = await fetch(`${e}/trading/v1/options/accounts`, {
+                  headers: {
+                    Authorization: `Bearer ${t.token}`,
+                    "Deriv-App-ID": n,
+                  },
+                }),
+                i = await a.text(),
+                l = null;
+              try {
+                l = i ? JSON.parse(i) : null;
+              } catch { }
+              if (!a.ok) {
+                var o, s;
+                let e =
+                  (null == l ? void 0 : l.error_description) ||
+                  (null == l || null === (o = l.error) || void 0 === o
+                    ? void 0
+                    : o.message) ||
+                  (null == l ? void 0 : l.message) ||
+                  (null == l || null === (s = l.error) || void 0 === s
+                    ? void 0
+                    : s.code) ||
+                  (i && i.trim()) ||
+                  `HTTP ${a.status}`;
+                throw Error(e);
+              }
+              let r = Array.isArray(l)
+                ? l
+                : (null == l ? void 0 : l.data) ||
+                  (null == l ? void 0 : l.accounts) ||
+                  [],
+                d =
+                  r.find(
+                    (e) =>
+                      "real" === e.account_type &&
+                      (!e.status || "active" === e.status),
+                  ) ||
+                  r.find((e) => !e.status || "active" === e.status) ||
+                  r[0];
+              if (!d)
+                throw Error("No active Deriv accounts found for this token");
               return {
-                loginid: e.loginid,
-                balance: e.balance || 0,
-                currency: e.currency || "USD",
+                loginid: d.account_id,
+                balance: Number(d.balance || 0),
+                currency: d.currency || "USD",
                 token: t.token,
                 authorizedAt: Date.now(),
               };
             } catch (e) {
-              throw Error(`Token authorization failed: ${e.message}`);
-            } finally {
-              try {
-                l.hL.api.send({ logout: 1 });
-              } catch (e) {
-                console.warn("Failed to logout after authorization:", e);
-              }
+              var n, a;
+              let i =
+                (null == e ? void 0 : e.message) ||
+                (null == e || null === (n = e.error) || void 0 === n
+                  ? void 0
+                  : n.message) ||
+                (null == e || null === (a = e.error) || void 0 === a
+                  ? void 0
+                  : a.code) ||
+                String(e || "Unknown error");
+              throw Error(`Token authorization failed: ${i}`);
             }
           }
           validateAccountCompatibility(e, t) {
@@ -16965,57 +17084,27 @@ Based on last ${r} digits`,
               let e = this.cache.get(n);
               if (Date.now() - e.timestamp < i.SI) return e.data;
             }
+            let a = [];
             try {
-              let e =
-                (await this.databases.getDocument(i.Eo, i.Qc, t.account_id))
-                  .all_token || [];
-              return (
-                this.cache.set(n, { data: e, timestamp: Date.now() }),
-                e
-              );
-            } catch (e) {
-              if (404 === e.code) return [];
-              throw Error(`Failed to retrieve tokens: ${e.message}`);
-            }
+              let e = localStorage.getItem(`${t.account_id}_tokens`);
+              if (e) {
+                let t = JSON.parse(e);
+                Array.isArray(t) && (a = t);
+              }
+            } catch { }
+            return (
+              this.cache.set(n, { data: a, timestamp: Date.now() }),
+              a
+            );
           }
           async saveTokensToAppwrite(e) {
-            let t =
-              arguments.length > 1 && void 0 !== arguments[1]
-                ? arguments[1]
-                : 0,
-              n = (0, o.LP)();
-            if (!(null == n ? void 0 : n.account_id))
+            let t = (0, o.LP)();
+            if (!(null == t ? void 0 : t.account_id))
               throw Error("User not logged in");
-            try {
-              await this.databases.updateDocument(i.Eo, i.Qc, n.account_id, {
-                all_token: e,
-              });
-            } catch (a) {
-              if (404 === a.code)
-                try {
-                  await this.databases.createDocument(
-                    i.Eo,
-                    i.Qc,
-                    n.account_id,
-                    { all_token: e },
-                  );
-                } catch (e) {
-                  throw Error(
-                    `Failed to create token document: ${e.message}`,
-                  );
-                }
-              else if (t < i.K3)
-                return (
-                  await new Promise((e) => setTimeout(e, i.ET * (t + 1))),
-                  this.saveTokensToAppwrite(e, t + 1)
-                );
-              else
-                throw Error(
-                  `Failed to save tokens after ${i.K3} attempts: ${a.message}`,
-                );
-            }
-            let a = `tokens_${n.account_id}`;
-            this.cache.set(a, { data: e, timestamp: Date.now() });
+            let n = Array.isArray(e) ? e : [],
+              a = `tokens_${t.account_id}`;
+            (localStorage.setItem(`${t.account_id}_tokens`, JSON.stringify(n)),
+              this.cache.set(a, { data: n, timestamp: Date.now() }));
           }
           async syncTokens() {
             let e = (0, o.LP)();
@@ -18709,8 +18798,14 @@ Based on last ${r} digits`,
           var t;
           let { children: n } = e,
             s = (0, l.oR)(),
-            [d, c] = (0, i.useState)(!1),
-            [u, m] = (0, i.useState)({});
+            [d, c] = (0, i.useState)(() => {
+              try {
+                return "1" === localStorage.getItem("zt_usd_to_kes_enabled");
+              } catch {
+                return !1;
+              }
+            }),
+            [u, m] = (0, i.useState)({ KES: 130 });
           if (
             ((0, i.useEffect)(() => {
               let e = async () => {
@@ -18719,7 +18814,7 @@ Based on last ${r} digits`,
                     "https://api.exchangerate-api.com/v4/latest/USD",
                   ),
                     t = await e.json();
-                  m(t.rates);
+                  (null == t ? void 0 : t.rates) && m(t.rates);
                 } catch {
                   m({
                     KES: 130,
@@ -18740,26 +18835,38 @@ Based on last ${r} digits`,
           )
             return null;
           let { client: _ } = s,
-            p = r(
-              (null == _
-                ? void 0
-                : null === (t = _.account_settings) || void 0 === t
-                  ? void 0
-                  : t.country_code) || void 0,
-            );
+            p = "KES",
+            h = Number((null == u ? void 0 : u.KES) || 130);
           return (0, a.jsx)(o.Provider, {
             value: {
               isLocalCurrency: d,
+              setLocalCurrency: (v) => {
+                let t = !!v;
+                try {
+                  localStorage.setItem("zt_usd_to_kes_enabled", t ? "1" : "0");
+                } catch {}
+                c(t);
+              },
               toggleCurrency: () => {
-                c((e) => !e);
+                c((e) => {
+                  let t = !e;
+                  try {
+                    localStorage.setItem(
+                      "zt_usd_to_kes_enabled",
+                      t ? "1" : "0",
+                    );
+                  } catch { }
+                  return t;
+                });
               },
               convertAmount: (e, t) =>
-                d && t !== p
-                  ? "USD" === t
-                    ? { amount: e * (u[p] || 130), currency: p }
+                d && "KES" !== String(t || "").toUpperCase()
+                  ? "USD" === String(t || "").toUpperCase()
+                    ? { amount: e * h, currency: "KES" }
                     : { amount: e, currency: t }
                   : { amount: e, currency: t },
               localCurrency: p,
+              usdToKesRate: h,
             },
             children: n,
           });
@@ -19028,14 +19135,16 @@ Based on last ${r} digits`,
                 { client: n, ui: a } = this.core;
               this.showDigitalOptionsMaltainvestError();
               let i = 1;
-              ((this.timer = setInterval(() => {
-                window.sendRequestsStatistic &&
-                  (window.sendRequestsStatistic(!1),
-                    performance.clearMeasures(),
-                    6 === i || (null == t ? void 0 : t.is_running)
-                      ? this.timer && clearInterval(this.timer)
-                      : i++);
-              }, 1e4)),
+              ((!this.dbot_store || !this.api_helpers_store) &&
+                this.setDBotEngineStores(),
+                (this.timer = setInterval(() => {
+                  window.sendRequestsStatistic &&
+                    (window.sendRequestsStatistic(!1),
+                      performance.clearMeasures(),
+                      6 === i || (null == t ? void 0 : t.is_running)
+                        ? this.timer && clearInterval(this.timer)
+                        : i++);
+                }, 1e4)),
                 this.dbot_store &&
                 (e.setLoading(!0),
                   await c.DBot.initWorkspace(
@@ -19195,6 +19304,7 @@ Based on last ${r} digits`,
                         })),
                       c.DBot.initializeInterpreter());
                 },
+                { fireImmediately: !0 },
               );
             }),
             (0, o._)(this, "registerLandingCompanyChangeReaction", () => {
@@ -24147,6 +24257,7 @@ Based on last ${r} digits`,
             (0, o._)(this, "dialog_options", {}),
             (0, o._)(this, "has_open_contract", !1),
             (0, o._)(this, "is_running", !1),
+            (0, o._)(this, "is_paused", !1),
             (0, o._)(this, "is_statistics_info_modal_open", !1),
             (0, o._)(this, "is_drawer_open", !0),
             (0, o._)(this, "is_dialog_open", !1),
@@ -24216,7 +24327,8 @@ Based on last ${r} digits`,
                   ),
                 ),
                 (0, s.z)(() => {
-                  (this.setIsRunning(!0),
+                  (this.setIsPaused(!1),
+                    this.setIsRunning(!0),
                     i.setPromptHandler(!0),
                     this.toggleDrawer(!0),
                     (this.run_id = `run-${Date.now()}`),
@@ -24240,7 +24352,8 @@ Based on last ${r} digits`,
             }),
             (0, o._)(this, "stopBot", () => {
               let { ui: e } = this.core;
-              (this.dbot.stopBot(),
+              (this.setIsPaused(!1),
+                this.dbot.stopBot(),
                 e.setPromptHandler(!1),
                 this.error_type
                   ? (this.setContractStage(tT.K.NOT_RUNNING),
@@ -24267,7 +24380,8 @@ Based on last ${r} digits`,
                 journal: t,
                 transactions: n,
               } = this.root_store;
-              (this.setIsRunning(!1),
+              (this.setIsPaused(!1),
+                this.setIsRunning(!1),
                 this.setHasOpenContract(!1),
                 this.clear(),
                 t.clear(),
@@ -24292,7 +24406,8 @@ Based on last ${r} digits`,
               let { summary_card: e, quick_strategy: t } = this.root_store,
                 { ui: n } = this.core,
                 { toggleStopBotDialog: a } = t;
-              (n.setPromptHandler(!1),
+              (this.setIsPaused(!1),
+                n.setPromptHandler(!1),
                 this.dbot.terminateBot(),
                 this.onCloseDialog(),
                 e.clear(),
@@ -24502,7 +24617,8 @@ Based on last ${r} digits`,
               document.dispatchEvent(r);
             }),
             (0, o._)(this, "onBotReadyEvent", () => {
-              (this.setIsRunning(!1),
+              (this.setIsPaused(!1),
+                this.setIsRunning(!1),
                 c.observer.unregisterAll("bot.bot_ready"));
             }),
             (0, o._)(this, "onBotTradeAgain", (e) => {
@@ -24592,6 +24708,20 @@ Based on last ${r} digits`,
             (0, o._)(this, "setIsRunning", (e) => {
               this.is_running = e;
             }),
+            (0, o._)(this, "setIsPaused", (e) => {
+              ((this.is_paused = !!e),
+                (c.observer.is_bot_paused = !!e),
+                !e && c.observer.emit("bot.resume"));
+            }),
+            (0, o._)(this, "pauseBot", () => {
+              this.is_running && !this.is_paused && this.setIsPaused(!0);
+            }),
+            (0, o._)(this, "resumeBot", () => {
+              this.is_paused && this.setIsPaused(!1);
+            }),
+            (0, o._)(this, "togglePause", () => {
+              this.is_paused ? this.resumeBot() : this.pauseBot();
+            }),
             (0, o._)(this, "onMount", () => {
               let { journal: e } = this.root_store;
               (c.observer.register("ui.log.error", this.showErrorMessage),
@@ -24638,6 +24768,7 @@ Based on last ${r} digits`,
               dialog_options: s.LO,
               has_open_contract: s.LO,
               is_running: s.LO,
+              is_paused: s.LO,
               is_statistics_info_modal_open: s.LO,
               is_drawer_open: s.LO,
               is_dialog_open: s.LO,
@@ -24653,6 +24784,10 @@ Based on last ${r} digits`,
               setContractStage: s.aD,
               setHasOpenContract: s.aD,
               setIsRunning: s.aD,
+              setIsPaused: s.aD,
+              pauseBot: s.aD,
+              resumeBot: s.aD,
+              togglePause: s.aD,
               onRunButtonClick: s.aD,
               is_contracy_buying_in_progress: s.LO,
               OpenPositionLimitExceededEvent: s.aD,
@@ -30479,7 +30614,7 @@ Based on last ${r} digits`,
           980: "1f1ed9fd",
           993: "26688fbc",
         }[e] +
-        ".js?v=naotrades_layout"
+        ".js?v=zonetraders_layout_v4"
       );
     }),
     (n.miniCssF = function (e) {

@@ -1154,3 +1154,419 @@
         width: calc(100% - 3.2rem) !important;
     }
 }
+
+/* Full-viewport tab/iframe fit down to footer on all pages */
+@media (min-width: 1280px) {
+    .bot {
+        --tab-content-height: calc(100vh - 11.6rem) !important;
+        --bot-content-height: calc(100vh - 11.6rem) !important;
+    }
+
+    .main {
+        height: calc(100vh - 7.1rem) !important;
+    }
+
+    .main__container {
+        height: 100% !important;
+    }
+
+    .main__container > .dc-tabs {
+        height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .main__container > .dc-tabs > .dc-tabs__list--header--main__tabs {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        flex-shrink: 0 !important;
+        width: 100% !important;
+    }
+
+    .main__container > .dc-tabs > .dc-tabs__list--header--main__tabs > .dc-tabs__list {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        z-index: 100 !important;
+    }
+
+    .main__container > .dc-tabs > .dc-tabs__content--main__tabs {
+        height: auto !important;
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        margin-top: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .bot-dashboard .run-panel__container {
+        top: 9.4rem !important;
+        bottom: 2.2rem !important;
+        height: calc(100vh - 11.6rem) !important;
+    }
+}
+
+@media (max-width: 1279px) {
+    .bot {
+        --tab-content-height-mobile: calc(100vh - 8.2rem) !important;
+    }
+
+    .main {
+        height: calc(100vh - 4rem) !important;
+    }
+
+    .main__container {
+        height: 100% !important;
+    }
+
+    .main__container > .dc-tabs {
+        height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .main__container > .dc-tabs > .dc-tabs__list--header--main__tabs {
+        flex-shrink: 0 !important;
+        width: 100% !important;
+    }
+
+    .main__container > .dc-tabs > .dc-tabs__list--header--main__tabs > .dc-tabs__list {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100% !important;
+    }
+
+    .main__container > .dc-tabs > .dc-tabs__content--main__tabs {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin-top: 0 !important;
+        overflow: hidden !important;
+    }
+}
+
+/* Compact Analysis Tool Sub-Tab Bar */
+#id-8 .iframe-switcher {
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    padding: 0.3rem 0.6rem !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: none !important;
+}
+
+#id-8 .iframe-switcher::-webkit-scrollbar {
+    display: none;
+}
+
+#id-8 .iframe-switcher .switch-button {
+    flex: 0 0 auto !important;
+    min-width: auto !important;
+    padding: 0.3rem 0.75rem !important;
+    font-size: 1.05rem !important;
+    font-weight: 600 !important;
+    line-height: 1.15 !important;
+    border-radius: 0.4rem !important;
+    white-space: nowrap !important;
+}
+
+/* Header USD <-> KES Currency Switcher */
+.header-currency-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.9rem;
+    margin-inline-end: 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    background: rgba(18, 18, 28, 0.75);
+    color: #e2e8f0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.header-currency-switcher:hover {
+    border-color: #a855f7;
+    background: rgba(168, 85, 247, 0.18);
+    color: #ffffff;
+}
+
+.header-currency-switcher--kes {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.14);
+}
+
+.header-currency-switcher__rate {
+    opacity: 0.9;
+}
+
+.header-currency-switcher__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background: #8b5cf6;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+}
+
+.header-currency-switcher--kes .header-currency-switcher__badge {
+    background: #10b981;
+}
+
+.theme--light .header-currency-switcher {
+    background: rgba(241, 245, 249, 0.95);
+    color: #1e293b;
+    border-color: rgba(139, 92, 246, 0.4);
+}
+
+.theme--light .header-currency-switcher--kes {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: #10b981;
+    color: #065f46;
+}
+
+/* Redesigned Header & Mobile WhatsApp Call Pill Button */
+.zt-whatsapp-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.5rem !important;
+    height: 3.1rem !important;
+    padding: 0 1.15rem !important;
+    margin-inline-start: 0.6rem !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(37, 211, 102, 0.55) !important;
+    background: linear-gradient(135deg, #25d366 0%, #128c7e 100%) !important;
+    color: #ffffff !important;
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.28) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease !important;
+}
+
+.zt-whatsapp-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.42) !important;
+    filter: brightness(1.06);
+}
+
+.zt-whatsapp-btn__label {
+    line-height: 1;
+}
+
+.zt-whatsapp-btn--mobile {
+    width: 3.2rem !important;
+    height: 3.2rem !important;
+    padding: 0 !important;
+    margin-inline-start: 0.4rem !important;
+}
+
+/* Header Currency Switcher Dropdown */
+.header-currency-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-inline-end: 0.8rem;
+}
+
+.header-currency-dropdown .header-currency-switcher {
+    margin-inline-end: 0;
+}
+
+.header-currency-dropdown__switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 3rem;
+    height: 1.6rem;
+    padding: 0.18rem;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.35);
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+}
+
+.header-currency-dropdown__switch--on {
+    background: #10b981;
+}
+
+.header-currency-dropdown__thumb {
+    width: 1.24rem;
+    height: 1.24rem;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    transform: translateX(0);
+    transition: transform 0.2s ease;
+}
+
+.header-currency-dropdown__switch--on .header-currency-dropdown__thumb {
+    transform: translateX(1.4rem);
+}
+
+.header-currency-dropdown__chevron {
+    font-size: 1.1rem;
+    line-height: 1;
+    opacity: 0.8;
+    transition: transform 0.18s ease;
+}
+
+.header-currency-dropdown--open .header-currency-dropdown__chevron {
+    transform: rotate(180deg);
+}
+
+.header-currency-dropdown__menu {
+    position: absolute;
+    top: calc(100% + 0.65rem);
+    right: 0;
+    min-width: 24rem;
+    padding: 0.6rem;
+    border-radius: 1.2rem;
+    background: #0d0d14;
+    border: 1px solid rgba(168, 85, 247, 0.32);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.header-currency-dropdown__header {
+    padding: 0.45rem 0.75rem 0.35rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #94a3b8;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    margin-bottom: 0.2rem;
+}
+
+.header-currency-dropdown__option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0.85rem;
+    border-radius: 0.8rem;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #e2e8f0;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.header-currency-dropdown__option:hover {
+    background: rgba(168, 85, 247, 0.14);
+}
+
+.header-currency-dropdown__option.is-active {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.45);
+}
+
+.header-currency-dropdown__opt-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.header-currency-dropdown__opt-code {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.header-currency-dropdown__opt-desc {
+    font-size: 1.05rem;
+    color: #94a3b8;
+}
+
+.theme--light .header-currency-dropdown__menu {
+    background: #ffffff;
+    border-color: rgba(148, 163, 184, 0.35);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.15);
+}
+
+.theme--light .header-currency-dropdown__header {
+    color: #64748b;
+    border-bottom-color: rgba(148, 163, 184, 0.2);
+}
+
+.theme--light .header-currency-dropdown__option {
+    color: #0f172a;
+}
+
+.theme--light .header-currency-dropdown__option:hover {
+    background: rgba(139, 92, 246, 0.08);
+}
+
+.theme--light .header-currency-dropdown__opt-code {
+    color: #0f172a;
+}
+
+.theme--light .header-currency-dropdown__opt-desc {
+    color: #64748b;
+}
+
+.header-currency-dropdown__check {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #10b981;
+    line-height: 1;
+}
+
+/* Run Panel Pause / Resume Button (keeps original Run / Stop button size intact) */
+.animation__wrapper > .animation__run-button,
+.animation__wrapper > .animation__stop-button {
+    flex-shrink: 0 !important;
+}
+
+.animation__pause-button,
+.animation__resume-button {
+    height: 100% !important;
+    width: fit-content !important;
+    min-width: auto !important;
+    padding: 0 1rem !important;
+    margin-inline-start: 0.4rem !important;
+    border-radius: 0.4rem !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    flex-shrink: 0 !important;
+}
+
+.animation__pause-button {
+    border: 1px solid rgba(245, 158, 11, 0.55) !important;
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+}
+
+.animation__pause-button:hover {
+    filter: brightness(1.08);
+}
+
+.animation__resume-button {
+    border: 1px solid rgba(16, 185, 129, 0.55) !important;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+}
+
+.animation__resume-button:hover {
+    filter: brightness(1.08);
+}
