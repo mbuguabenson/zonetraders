@@ -446,7 +446,7 @@
             else if (isFreeActive) freeNav.classList.add('active');
         }
 
-        if (isDashboardActive) {
+        if (isDashboardActive && !isBuilderActive) {
             customDashboard.classList.add('active');
             botDashboard.classList.add('dashboard-active');
             updateGreeting();
@@ -459,6 +459,16 @@
         } else {
             customDashboard.classList.remove('active');
             botDashboard.classList.remove('dashboard-active');
+            if (isBuilderActive) {
+                setTimeout(() => {
+                    try {
+                        window.dispatchEvent(new Event('resize'));
+                        if (window.Blockly && window.Blockly.derivWorkspace && typeof window.Blockly.svgResize === 'function') {
+                            window.Blockly.svgResize(window.Blockly.derivWorkspace);
+                        }
+                    } catch (e) {}
+                }, 60);
+            }
         }
     }
 

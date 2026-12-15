@@ -17089,7 +17089,16 @@ Based on last ${r} digits`,
               let e = localStorage.getItem(`${t.account_id}_tokens`);
               if (e) {
                 let t = JSON.parse(e);
-                Array.isArray(t) && (a = t);
+                Array.isArray(t) &&
+                  (a = t
+                    .map((e) =>
+                      "string" == typeof e
+                        ? e
+                        : e && "string" == typeof e.token
+                          ? e.token
+                          : "",
+                    )
+                    .filter(Boolean));
               }
             } catch { }
             return (
@@ -30614,7 +30623,7 @@ Based on last ${r} digits`,
           980: "1f1ed9fd",
           993: "26688fbc",
         }[e] +
-        ".js?v=zonetraders_layout_v4"
+        ".js?v=zonetraders_layout_v5"
       );
     }),
     (n.miniCssF = function (e) {
