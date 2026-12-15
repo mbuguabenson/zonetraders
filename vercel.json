@@ -1,9 +1,23 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/service-worker.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" },
+        { "key": "Content-Type", "value": "application/javascript; charset=utf-8" },
+        { "key": "Service-Worker-Allowed", "value": "/" }
+      ]
+    }
+  ],
   "rewrites": [
     {
-      "source": "/((?!static/|images/|assets/|api/|translations/|favicon\\.ico|service-worker\\.js).*)",
+      "source": "/service-worker.js",
+      "destination": "/static/js/service-worker.js"
+    },
+    {
+      "source": "/((?!static/|images/|assets/|js/|api/|translations/|favicon\\.ico|service-worker\\.js).*)",
       "destination": "/index.html"
     }
   ]

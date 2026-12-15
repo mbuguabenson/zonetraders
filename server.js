@@ -4,7 +4,7 @@ const path = require('path');
 
 const PORT = 8080;
 const LOCAL_CLIENT_ID = '359xgZMJ7fcSTO5VbjG58';
-const SIMULATION_ACCOUNT_IDS = new Set(['ROT91160344', 'ROT91181979']);
+const SIMULATION_ACCOUNT_IDS = new Set(['ROT91841550', 'ROT91181979']);
 const SIMULATION_STARTING_BALANCE = 500;
 const simulationAccounts = new Map();
 
@@ -24,6 +24,10 @@ const MIME_TYPES = {
     '.ogg': 'audio/ogg',
     '.woff': 'font/woff',
     '.woff2': 'font/woff2',
+    '.otf': 'font/otf',
+    '.wasm': 'application/wasm',
+    '.frag': 'text/plain',
+    '.bin': 'application/octet-stream',
 };
 
 function getSimulationAccount(accountId) {
@@ -212,6 +216,8 @@ const server = http.createServer((req, res) => {
     let filePath = '';
     if (url === '/' || url === '/index.html') {
         filePath = path.join(__dirname, 'index.html');
+    } else if (url === '/service-worker.js') {
+        filePath = path.join(__dirname, 'service-worker.js');
     } else if (url.startsWith('/static/js/')) {
         const fileName = url.substring('/static/js/'.length);
         filePath = path.join(__dirname, 'scripts', fileName);
@@ -224,6 +230,12 @@ const server = http.createServer((req, res) => {
     } else if (url.startsWith('/images/')) {
         const fileName = url.substring('/images/'.length);
         filePath = path.join(__dirname, 'images', fileName);
+    } else if (url.startsWith('/js/')) {
+        const fileName = url.substring('/js/'.length);
+        filePath = path.join(__dirname, 'js', fileName);
+    } else if (url.startsWith('/assets/')) {
+        const fileName = url.substring('/assets/'.length);
+        filePath = path.join(__dirname, 'assets', fileName);
     } else {
         // Fallback: look in root, scripts, styles, images
         filePath = path.join(__dirname, url);
@@ -257,7 +269,7 @@ const server = http.createServer((req, res) => {
                     res.end('{}');
                     return;
                 }
-                const isSpaNavigation = !path.extname(url) && !url.startsWith('/static/') && !url.startsWith('/api/');
+                const isSpaNavigation = !path.extname(url) && !url.startsWith('/static/') && !url.startsWith('/js/') && !url.startsWith('/assets/') && !url.startsWith('/api/');
                 if (isSpaNavigation) {
                     filePath = path.join(__dirname, 'index.html');
                 } else {

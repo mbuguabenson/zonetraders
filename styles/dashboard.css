@@ -133,8 +133,15 @@
 }
 
 @keyframes sessionResultIn {
-    from { opacity: 0; transform: translateY(12px) scale(0.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .db-simulation-panel {
@@ -363,13 +370,16 @@
 .db-card-upload {
     --card-theme: #818cf8;
 }
+
 .db-card-upload .db-card-icon-container {
     color: #818cf8;
     background: rgba(129, 140, 248, 0.08);
 }
+
 .db-card-upload .db-card-link {
-    color: #c084fc; 
+    color: #c084fc;
 }
+
 .db-card-upload:hover {
     border-color: rgba(129, 140, 248, 0.3);
     box-shadow: 0 12px 30px -10px rgba(129, 140, 248, 0.25);
@@ -380,13 +390,16 @@
 .db-card-free {
     --card-theme: #c084fc;
 }
+
 .db-card-free .db-card-icon-container {
     color: #c084fc;
     background: rgba(192, 132, 252, 0.08);
 }
+
 .db-card-free .db-card-link {
     color: #c084fc;
 }
+
 .db-card-free:hover {
     border-color: rgba(192, 132, 252, 0.3);
     box-shadow: 0 12px 30px -10px rgba(192, 132, 252, 0.25);
@@ -397,13 +410,16 @@
 .db-card-editor {
     --card-theme: #a855f7;
 }
+
 .db-card-editor .db-card-icon-container {
     color: #a855f7;
     background: rgba(168, 85, 247, 0.08);
 }
+
 .db-card-editor .db-card-link {
     color: #a855f7;
 }
+
 .db-card-editor:hover {
     border-color: rgba(168, 85, 247, 0.3);
     box-shadow: 0 12px 30px -10px rgba(168, 85, 247, 0.25);
@@ -414,13 +430,16 @@
 .db-card-strategy {
     --card-theme: #bd0099;
 }
+
 .db-card-strategy .db-card-icon-container {
     color: #bd0099;
     background: rgba(189, 0, 153, 0.08);
 }
+
 .db-card-strategy .db-card-link {
     color: #bd0099;
 }
+
 .db-card-strategy:hover {
     border-color: rgba(189, 0, 153, 0.3);
     box-shadow: 0 12px 30px -10px rgba(189, 0, 153, 0.25);
@@ -463,7 +482,7 @@
     font-size: 1.15rem;
     font-weight: 700;
     text-transform: uppercase;
-    color: #a855f7; 
+    color: #a855f7;
     letter-spacing: 1px;
     margin: 0 0 6px 0;
 }
@@ -500,15 +519,17 @@
    ========================================== */
 
 /* 1. Logo Branding */
-.landing-page__header-logo-db, 
+.landing-page__header-logo-db,
 .cl__logo-db {
-    color: #a855f7 !important; /* Green -> Purple */
+    color: #a855f7 !important;
+    /* Green -> Purple */
     text-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
 }
 
-.landing-page__header-logo-traders, 
+.landing-page__header-logo-traders,
 .cl__logo-traders {
-    color: #bd0099 !important; /* Red -> Pink/Violet */
+    color: #bd0099 !important;
+    /* Red -> Pink/Violet */
     text-shadow: 0 0 10px rgba(189, 0, 153, 0.2);
 }
 
@@ -567,10 +588,12 @@
 .ai-scanner-button__radar-beam {
     background: conic-gradient(from 0deg, transparent 50%, rgba(139, 92, 246, 0.4) 100%) !important;
 }
+
 .ai-scanner-button__status-dot {
     background-color: #a855f7 !important;
     box-shadow: 0 0 8px #a855f7 !important;
 }
+
 .ai-scanner-button--pulsing {
     box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.4) !important;
 }
@@ -581,6 +604,7 @@
         opacity: 0;
         transform: translateY(-20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -592,6 +616,7 @@
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -619,6 +644,7 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 16px;
     }
+
     .db-greeting-title {
         font-size: 3rem;
     }
@@ -628,26 +654,32 @@
     #custom-dashboard {
         padding: 40px 16px;
     }
+
     .db-quick-actions-grid {
         grid-template-columns: 1fr;
         gap: 16px;
     }
+
     .db-partner-card {
         flex-direction: column;
         align-items: flex-start;
         gap: 20px;
         padding: 24px;
     }
+
     .db-partner-left-space {
         display: none;
     }
+
     .db-partner-content {
         margin-left: 0;
     }
+
     .db-partner-btn {
         width: 100%;
         text-align: center;
     }
+
     .db-greeting-title {
         font-size: 2.6rem;
     }
@@ -659,6 +691,7 @@
     gap: 30px;
     align-items: center;
 }
+
 .landing-page__header-nav-link {
     color: #a5a5c5;
     text-decoration: none;
@@ -667,10 +700,12 @@
     transition: all 0.25s ease;
     cursor: pointer;
 }
+
 .landing-page__header-nav-link:hover {
     color: #a855f7;
     text-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
 }
+
 @media (max-width: 768px) {
     .landing-page__header-nav {
         display: none;
@@ -701,7 +736,8 @@
 }
 
 .landing-page__risk-icon {
-    color: #a855f7 !important; /* Yellow/Red -> Lavender */
+    color: #a855f7 !important;
+    /* Yellow/Red -> Lavender */
     margin-bottom: 12px !important;
     display: inline-block !important;
     filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.3));
@@ -1112,7 +1148,7 @@
         overflow: hidden !important;
     }
 
-    .run-panel__container .run-panel__content > .dc-tabs {
+    .run-panel__container .run-panel__content>.dc-tabs {
         flex: 1 1 auto !important;
         min-height: 0 !important;
         display: flex !important;
@@ -1120,12 +1156,12 @@
         overflow: hidden !important;
     }
 
-    .run-panel__container .run-panel__content > .dc-tabs > .dc-tabs__list {
+    .run-panel__container .run-panel__content>.dc-tabs>.dc-tabs__list {
         flex-shrink: 0 !important;
         position: static !important;
     }
 
-    .run-panel__container .run-panel__content > .dc-tabs > .dc-tabs__content {
+    .run-panel__container .run-panel__content>.dc-tabs>.dc-tabs__content {
         flex: 1 1 auto !important;
         min-height: 0 !important;
         margin-top: 0 !important;
@@ -1170,13 +1206,13 @@
         height: 100% !important;
     }
 
-    .main__container > .dc-tabs {
+    .main__container>.dc-tabs {
         height: 100% !important;
         display: flex !important;
         flex-direction: column !important;
     }
 
-    .main__container > .dc-tabs > .dc-tabs__list--header--main__tabs {
+    .main__container>.dc-tabs>.dc-tabs__list--header--main__tabs {
         position: relative !important;
         top: auto !important;
         left: auto !important;
@@ -1185,7 +1221,7 @@
         width: 100% !important;
     }
 
-    .main__container > .dc-tabs > .dc-tabs__list--header--main__tabs > .dc-tabs__list {
+    .main__container>.dc-tabs>.dc-tabs__list--header--main__tabs>.dc-tabs__list {
         position: relative !important;
         top: auto !important;
         left: auto !important;
@@ -1194,7 +1230,7 @@
         z-index: 100 !important;
     }
 
-    .main__container > .dc-tabs > .dc-tabs__content--main__tabs {
+    .main__container>.dc-tabs>.dc-tabs__content--main__tabs {
         height: auto !important;
         flex: 1 1 auto !important;
         min-height: 0 !important;
@@ -1206,8 +1242,8 @@
         transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1), max-width 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
     }
 
-    .bot-dashboard:has(.run-panel__container.dc-drawer--open) .main__container > .dc-tabs > .dc-tabs__content--main__tabs,
-    .bot-dashboard:has(.run-panel__container.run-panel__container--tour-active) .main__container > .dc-tabs > .dc-tabs__content--main__tabs {
+    .bot-dashboard:has(.run-panel__container.dc-drawer--open) .main__container>.dc-tabs>.dc-tabs__content--main__tabs,
+    .bot-dashboard:has(.run-panel__container.run-panel__container--tour-active) .main__container>.dc-tabs>.dc-tabs__content--main__tabs {
         width: calc(100vw - 38.2rem) !important;
         max-width: calc(100vw - 38.2rem) !important;
     }
@@ -1221,65 +1257,11 @@
         bottom: 2.2rem !important;
         height: calc(100vh - 11.6rem) !important;
     }
-
-    /* Bot Builder workspace alignment & drawer push-aside */
-    .bot-dashboard .bot-builder {
-        top: 4.5rem !important;
-        left: 1.6rem !important;
-        height: calc(100vh - 11.6rem) !important;
-        width: calc(100vw - 3.2rem) !important;
-        transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    }
-
-    .bot-dashboard .bot-builder.bot-builder--active {
-        z-index: 2 !important;
-        display: block !important;
-    }
-
-    .bot-dashboard .bot-builder:not(.bot-builder--active) {
-        z-index: -1 !important;
-        pointer-events: none !important;
-    }
-
-    .bot-dashboard:has(.run-panel__container.dc-drawer--open) .bot-builder.bot-builder--active,
-    .bot-dashboard:has(.run-panel__container.run-panel__container--tour-active) .bot-builder.bot-builder--active {
-        width: calc(100vw - 39.8rem) !important;
-    }
-
-    .bot-dashboard .bot-builder #scratch_div {
-        width: 100% !important;
-        height: 100% !important;
-    }
 }
 
 @media (max-width: 1279px) {
     .bot {
         --tab-content-height-mobile: calc(100vh - 8.2rem) !important;
-    }
-
-    .bot-dashboard .bot-builder {
-        top: 4.2rem !important;
-        left: 0 !important;
-        width: 100vw !important;
-        max-width: 100vw !important;
-        height: calc(100vh - 8.2rem) !important;
-        overflow: hidden !important;
-    }
-
-    .bot-dashboard .bot-builder.bot-builder--active {
-        z-index: 2 !important;
-        display: block !important;
-    }
-
-    .bot-dashboard .bot-builder:not(.bot-builder--active) {
-        z-index: -1 !important;
-        pointer-events: none !important;
-    }
-
-    .bot-dashboard .bot-builder #scratch_div {
-        width: 100% !important;
-        max-width: 100vw !important;
-        height: 100% !important;
     }
 
     .main {
@@ -1290,18 +1272,18 @@
         height: 100% !important;
     }
 
-    .main__container > .dc-tabs {
+    .main__container>.dc-tabs {
         height: 100% !important;
         display: flex !important;
         flex-direction: column !important;
     }
 
-    .main__container > .dc-tabs > .dc-tabs__list--header--main__tabs {
+    .main__container>.dc-tabs>.dc-tabs__list--header--main__tabs {
         flex-shrink: 0 !important;
         width: 100% !important;
     }
 
-    .main__container > .dc-tabs > .dc-tabs__list--header--main__tabs > .dc-tabs__list {
+    .main__container>.dc-tabs>.dc-tabs__list--header--main__tabs>.dc-tabs__list {
         position: relative !important;
         top: auto !important;
         left: auto !important;
@@ -1309,7 +1291,7 @@
         width: 100% !important;
     }
 
-    .main__container > .dc-tabs > .dc-tabs__content--main__tabs {
+    .main__container>.dc-tabs>.dc-tabs__content--main__tabs {
         flex: 1 1 auto !important;
         min-height: 0 !important;
         height: auto !important;
@@ -1319,8 +1301,7 @@
 }
 
 /* Compact Analysis Tool Sub-Tab Bar */
-.zt-analysis-tool .iframe-switcher,
-.main__container .iframe-switcher {
+#id-8 .iframe-switcher {
     flex: 0 0 auto !important;
     flex-wrap: nowrap !important;
     justify-content: flex-start !important;
@@ -1334,13 +1315,11 @@
     scrollbar-width: none !important;
 }
 
-.zt-analysis-tool .iframe-switcher::-webkit-scrollbar,
-.main__container .iframe-switcher::-webkit-scrollbar {
+#id-8 .iframe-switcher::-webkit-scrollbar {
     display: none;
 }
 
-.zt-analysis-tool .iframe-switcher .switch-button,
-.main__container .iframe-switcher .switch-button {
+#id-8 .iframe-switcher .switch-button {
     flex: 0 0 auto !important;
     min-width: auto !important;
     padding: 0.3rem 0.75rem !important;
@@ -1605,21 +1584,9 @@
     line-height: 1;
 }
 
-/* Bot Builder Toolbar Analysis Tool icon visibility & crisp accent on all devices */
-.toolbar__icon--analysis {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    color: #a855f7 !important;
-}
-
-.toolbar__icon--analysis:hover {
-    color: #c084fc !important;
-}
-
 /* Run Panel Pause / Resume Button (keeps original Run / Stop button size intact) */
-.animation__wrapper > .animation__run-button,
-.animation__wrapper > .animation__stop-button {
+.animation__wrapper>.animation__run-button,
+.animation__wrapper>.animation__stop-button {
     flex-shrink: 0 !important;
 }
 

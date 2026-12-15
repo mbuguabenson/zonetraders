@@ -144,7 +144,7 @@
                     <span class="db-partner-subtitle">Partner Referral</span>
                     <h2 class="db-partner-title">Master Partner share</h2>
                 </div>
-                <button class="db-partner-btn" onclick="window.open('https://zonetraders.com/referral', '_blank')">Earn monthly</button>
+                <button class="db-partner-btn" onclick="window.open('https://t.deriv.link?t=UE9BQSKXZ5LQ', '_blank')">Earn monthly</button>
             </div>
         </main>
     `;
@@ -214,7 +214,7 @@
         }
         if (navReferral) {
             navReferral.addEventListener('click', () => {
-                window.open('https://zonetraders.com/referral', '_blank');
+                window.open('https://t.deriv.link?t=UE9BQSKXZ5LQ', '_blank');
             });
         }
 
@@ -446,7 +446,7 @@
             else if (isFreeActive) freeNav.classList.add('active');
         }
 
-        if (isDashboardActive && !isBuilderActive) {
+        if (isDashboardActive) {
             customDashboard.classList.add('active');
             botDashboard.classList.add('dashboard-active');
             updateGreeting();
@@ -459,16 +459,6 @@
         } else {
             customDashboard.classList.remove('active');
             botDashboard.classList.remove('dashboard-active');
-            if (isBuilderActive) {
-                setTimeout(() => {
-                    try {
-                        window.dispatchEvent(new Event('resize'));
-                        if (window.Blockly && window.Blockly.derivWorkspace && typeof window.Blockly.svgResize === 'function') {
-                            window.Blockly.svgResize(window.Blockly.derivWorkspace);
-                        }
-                    } catch (e) {}
-                }, 60);
-            }
         }
     }
 

@@ -4013,7 +4013,7 @@
           trade: `${i("derivApp")}/dtrader`,
           traders_hub: i("derivApp"),
           wallets_transfer: `${i("derivApp")}/wallet/account-transfer`,
-          signup: "https://t.deriv.link?t=33VBNTNRX9DY",
+          signup: "https://t.deriv.link?t=HFJ29NBD7CHV",
           deriv_com: "https://app.dollarprinterfx.com/dtrader",
           deriv_app: i("derivApp"),
           endpoint: `${window.location.origin}/endpoint`,
@@ -19462,22 +19462,25 @@ Based on last ${r} digits`,
             (0, o._)(this, "onStopBot", () => { }),
             (0, o._)(this, "updateSymbol", () => {
               var e;
-              let t = window.Blockly.derivWorkspace,
+              let t =
+                "undefined" != typeof window && window.Blockly
+                  ? window.Blockly.derivWorkspace
+                  : void 0,
                 n =
                   null == t
                     ? void 0
                     : t
                       .getAllBlocks()
                       .find((e) => "trade_definition_market" === e.type),
+                r = null == n ? void 0 : n.getFieldValue("SYMBOL_LIST"),
                 a =
-                  (null == n ? void 0 : n.getFieldValue("SYMBOL_LIST")) ??
-                  (null === c.api_base || void 0 === c.api_base
+                  null === c.api_base || void 0 === c.api_base
                     ? void 0
                     : null === (e = c.api_base.active_symbols["0"]) ||
                       void 0 === e
                       ? void 0
-                      : e.symbol);
-              this.symbol = a;
+                      : e.symbol;
+              this.symbol = r || a || this.symbol || "1HZ100V";
             }),
             (0, o._)(this, "onSymbolChange", (e) => {
               ((this.symbol = e), this.saveToLocalStorage());
@@ -19510,10 +19513,10 @@ Based on last ${r} digits`,
                     granularity: n,
                     chart_type: a,
                   } = JSON.parse(e);
-                  ((this.symbol = t),
-                    (this.granularity = n),
-                    (this.chart_type = a));
-                } else ((this.granularity = 0), (this.chart_type = "line"));
+                  ((this.symbol = t || "1HZ100V"),
+                    (this.granularity = n ?? 0),
+                    (this.chart_type = a || "line"));
+                } else ((this.symbol = this.symbol || "1HZ100V"), (this.granularity = 0), (this.chart_type = "line"));
               } catch {
                 d.j73.remove("bot.chart_props");
               }
@@ -30623,7 +30626,7 @@ Based on last ${r} digits`,
           980: "1f1ed9fd",
           993: "26688fbc",
         }[e] +
-        ".js?v=zonetraders_layout_v5"
+        ".js?v=zonetraders_layout_v6"
       );
     }),
     (n.miniCssF = function (e) {

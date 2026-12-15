@@ -30,11 +30,20 @@ if (fs.existsSync(path.join(rootDir, 'assets'))) {
     fs.cpSync(path.join(rootDir, 'assets'), path.join(distDir, 'assets'), { recursive: true });
 }
 
+if (fs.existsSync(path.join(rootDir, 'js'))) {
+    fs.cpSync(path.join(rootDir, 'js'), path.join(distDir, 'js'), { recursive: true });
+}
+
 for (const file of ['index.html', 'service-worker.js']) {
     const src = path.join(rootDir, file);
     if (fs.existsSync(src)) {
         fs.copyFileSync(src, path.join(distDir, file));
     }
+}
+
+const swSrc = path.join(rootDir, 'service-worker.js');
+if (fs.existsSync(swSrc)) {
+    fs.copyFileSync(swSrc, path.join(distDir, 'static', 'js', 'service-worker.js'));
 }
 
 fs.writeFileSync(path.join(distDir, 'translations', 'en.json'), '{}', 'utf8');

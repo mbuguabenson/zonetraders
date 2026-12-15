@@ -8,7 +8,7 @@ const chunkFile = path.join(distDir, 'static', 'js', 'async', '698.5f7f5ff5.js')
 
 // Default placeholder values currently in the codebase
 const PLACEHOLDER_APP_ID = '34wExKGcosNmrNxUVnpJ9';
-const PLACEHOLDER_REFERRAL = 'https://t.deriv.link?t=33VBNTNRX9DY';
+const PLACEHOLDER_REFERRAL = 'https://t.deriv.link?t=HFJ29NBD7CHV';
 
 // Load variables from .env file if it exists
 const envPath = path.join(__dirname, '..', '.env');
