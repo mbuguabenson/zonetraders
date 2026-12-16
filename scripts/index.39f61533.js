@@ -8449,14 +8449,21 @@
                 exit_spot_time: e.exit_spot_time ?? l,
                 sell_spot_time: e.sell_spot_time ?? l,
                 entry_tick_display_value:
-                  e.entry_tick_display_value ??
-                  e.entry_spot_display_value ??
-                  (null == n ? void 0 : n.toString()),
+                  (globalThis.__formatDerivSpot
+                    ? globalThis.__formatDerivSpot(
+                        e.entry_tick_display_value ?? e.entry_spot_display_value ?? n,
+                        e.underlying ?? e.underlying_symbol ?? e.symbol,
+                        e.pip_size ?? e.pip,
+                      )
+                    : e.entry_tick_display_value ?? e.entry_spot_display_value ?? (null == n ? void 0 : n.toString())),
                 exit_tick_display_value:
-                  e.exit_tick_display_value ??
-                  e.exit_spot_display_value ??
-                  e.sell_spot_display_value ??
-                  (null == i ? void 0 : i.toString()),
+                  (globalThis.__formatDerivSpot
+                    ? globalThis.__formatDerivSpot(
+                        e.exit_tick_display_value ?? e.exit_spot_display_value ?? e.sell_spot_display_value ?? i,
+                        e.underlying ?? e.underlying_symbol ?? e.symbol,
+                        e.pip_size ?? e.pip,
+                      )
+                    : e.exit_tick_display_value ?? e.exit_spot_display_value ?? e.sell_spot_display_value ?? (null == i ? void 0 : i.toString())),
                 is_sold: !0,
                 is_valid_to_sell: !1,
                 transaction_ids: e.transaction_ids ?? {},
@@ -8496,10 +8503,13 @@
                   exit_spot_time: t.exit_spot_time ?? l,
                   sell_spot_time: t.sell_spot_time ?? l,
                   exit_tick_display_value:
-                    t.exit_tick_display_value ??
-                    t.exit_spot_display_value ??
-                    t.sell_spot_display_value ??
-                    (null == i ? void 0 : i.toString()),
+                    (globalThis.__formatDerivSpot
+                      ? globalThis.__formatDerivSpot(
+                          t.exit_tick_display_value ?? t.exit_spot_display_value ?? t.sell_spot_display_value ?? i,
+                          t.underlying ?? t.underlying_symbol ?? t.symbol,
+                          t.pip_size ?? t.pip,
+                        )
+                      : t.exit_tick_display_value ?? t.exit_spot_display_value ?? t.sell_spot_display_value ?? (null == i ? void 0 : i.toString())),
                   transaction_ids: {
                     ...(t.transaction_ids ?? {}),
                     sell: e.transaction_id,
@@ -9323,18 +9333,21 @@
                       r = -(1e3 * Date.now() + (e_++ % 1e3)),
                       d = Date.now(),
                       b = (await this.getLiveTickQuote()) ?? k;
+                    let aStr, iStr;
                     if (e.startsWith("DIGIT"))
-                      ((i = Number(`${b.toFixed(p).slice(0, -1)}${s}`)),
-                        (a = u <= 1 ? i : k));
+                      ((iStr = `${b.toFixed(p).slice(0, -1)}${s}`),
+                        (i = Number(iStr)),
+                        (a = u <= 1 ? i : k),
+                        (aStr = (u <= 1 ? iStr : Number(k).toFixed(p))));
                     else {
                       let t = l !== ("PUT" === e);
                       ((a = k),
-                        (i = Number(
-                          (
-                            b +
-                            (t ? 1 : -1) * (0.5 + 3 * Math.random())
-                          ).toFixed(p),
-                        )));
+                        (aStr = Number(k).toFixed(p)),
+                        (iStr = (
+                          b +
+                          (t ? 1 : -1) * (0.5 + 3 * Math.random())
+                        ).toFixed(p)),
+                        (i = Number(iStr)));
                     }
                     let g = {
                       contract_id: f,
@@ -9358,10 +9371,12 @@
                       shortcode: `${e}_${m}_${c}_${Math.floor(Date.now() / 1e3)}_${Math.floor(Date.now() / 1e3) + u}_S0P_0`,
                       date_start: eb(y),
                       entry_tick: a,
+                      entry_tick_display_value: aStr,
                       entry_tick_time: eb(a === i ? d : y),
                       exit_tick: i,
+                      exit_tick_display_value: iStr,
                       exit_tick_time: eb(d),
-                      tick_stream: [{ tick_display_value: String(i) }],
+                      tick_stream: [{ tick_display_value: iStr }],
                       transaction_ids: { buy: h, sell: r },
                     };
                     this.processContractUpdate(
@@ -9864,8 +9879,22 @@ Based on last ${r} digits`,
                 this.getOhlc(e).then((e) => t(e.slice(-n)[0])),
               );
             }
-            getPipSize() {
-              return this.$scope.ticksService.pipSizes[this.symbol];
+            getPipSize(e) {
+              var t, n, a;
+              let i = e || this.symbol,
+                l =
+                  null === (t = this.$scope) || void 0 === t
+                    ? void 0
+                    : null === (n = t.ticksService) || void 0 === n
+                      ? void 0
+                      : null === (a = n.pipSizes) || void 0 === a
+                        ? void 0
+                        : a[i];
+              if ("number" == typeof l && Number.isFinite(l)) return l;
+              let o = null === d.DO || void 0 === d.DO ? void 0 : d.DO.pip_sizes[i];
+              if ("number" == typeof o && Number.isFinite(o)) return o;
+              let s = globalThis.__derivPipSizes && globalThis.__derivPipSizes[i];
+              return "number" == typeof s && Number.isFinite(s) ? s : 2;
             }
             async requestAccumulatorStats() {
               var e, t, n, a, i, l;
@@ -10899,12 +10928,13 @@ Based on last ${r} digits`,
         ti = (e) => (e ? "candles" : "ticks");
       class tl {
         requestPipSizes() {
-          return this.pipSizes
+          return this.pipSizes && Object.keys(this.pipSizes).length > 0
             ? Promise.resolve(this.pipSizes)
-            : (!this.active_symbols_promise &&
-              (this.active_symbols_promise = new Promise((e) => {
-                ((this.pipSizes = d.DO.pip_sizes), e(this.pipSizes));
-              })),
+            : ((this.pipSizes =
+                d.DO.pip_sizes && Object.keys(d.DO.pip_sizes).length > 0
+                  ? d.DO.pip_sizes
+                  : globalThis.__derivPipSizes || d.DO.pip_sizes || {}),
+              (this.active_symbols_promise = Promise.resolve(this.pipSizes)),
               this.active_symbols_promise);
         }
         async request(e) {
@@ -11021,7 +11051,15 @@ Based on last ${r} digits`,
               let { data: t } = e;
               if ("tick" === t.msg_type) {
                 let { tick: e } = t,
-                  { symbol: n, id: a } = e;
+                  { symbol: n, underlying_symbol: r, pip_size: l, id: a } = e,
+                  o = n || r;
+                if (o && null != l && Number.isFinite(Number(l))) {
+                  let p = Number(l);
+                  this.pipSizes || (this.pipSizes = {});
+                  this.pipSizes[o] = p;
+                  d.DO && d.DO.pip_sizes && (d.DO.pip_sizes[o] = p);
+                  globalThis.__derivPipSizes && (globalThis.__derivPipSizes[o] = p);
+                }
                 this.ticks.has(n) &&
                   ((this.subscriptions = this.subscriptions.setIn(
                     ["tick", n],
@@ -11096,6 +11134,13 @@ Based on last ${r} digits`,
             if (!d.DO.api) return void e([]);
             (0, T.l6)(() => d.DO.api.send(i), [], d.DO)
                 .then((i) => {
+                  if (i && null != i.pip_size && Number.isFinite(Number(i.pip_size))) {
+                    let p = Number(i.pip_size);
+                    this.pipSizes || (this.pipSizes = {});
+                    this.pipSizes[t] = p;
+                    d.DO && d.DO.pip_sizes && (d.DO.pip_sizes[t] = p);
+                    globalThis.__derivPipSizes && (globalThis.__derivPipSizes[t] = p);
+                  }
                   if ("ticks" === a) {
                     let n = eA(i.history);
                     (this.updateTicksAndCallListeners(t, n), e(n));
@@ -13669,7 +13714,7 @@ Based on last ${r} digits`,
               !n(i, "symbol") &&
               (i[t.symbol] = {
                 display_name: t.display_name || t.symbol,
-                pip_size: `${t.pip}`.length - 2,
+                pip_size: (globalThis.__pipToDecimals ? globalThis.__pipToDecimals(t.pip ?? t.pip_size) : (`${t.pip}`.length - 2)) ?? 2,
                 is_active: !t.is_trading_suspended && t.exchange_is_open,
               }),
               e
@@ -13876,6 +13921,52 @@ Based on last ${r} digits`,
         u = n(13604),
         m = n(76052),
         _ = n(49243);
+      globalThis.__derivPipSizes = globalThis.__derivPipSizes || {
+        frxXAGUSD: 4, frxXAUUSD: 2, frxXPDUSD: 2, frxXPTUSD: 2,
+        cryBTCUSD: 3, cryETHUSD: 5,
+        frxAUDCAD: 5, frxAUDCHF: 5, frxAUDJPY: 3, frxAUDNZD: 5, frxAUDUSD: 5,
+        frxEURAUD: 5, frxEURCAD: 5, frxEURCHF: 5, frxEURGBP: 5, frxEURJPY: 3,
+        frxEURNZD: 5, frxEURUSD: 5, frxGBPAUD: 5, frxGBPCAD: 5, frxGBPCHF: 5,
+        frxGBPJPY: 3, frxGBPNZD: 5, frxGBPUSD: 5, frxNZDJPY: 3, frxNZDUSD: 5,
+        frxUSDCAD: 5, frxUSDCHF: 5, frxUSDJPY: 3, frxUSDMXN: 4, frxUSDPLN: 4,
+        OTC_AEX: 2, OTC_AS51: 2, OTC_DJI: 2, OTC_FCHI: 2, OTC_FTSE: 2, OTC_GDAXI: 2,
+        OTC_HSI: 2, OTC_N225: 2, OTC_NDX: 2, OTC_SPC: 2, OTC_SSMI: 2, OTC_SX5E: 2,
+        "1HZ10V": 2, "1HZ15V": 3, "1HZ25V": 2, "1HZ30V": 3, "1HZ50V": 2, "1HZ75V": 2, "1HZ90V": 3, "1HZ100V": 2,
+        BOOM50: 3, BOOM99: 3, BOOM100: 3, BOOM150N: 5, BOOM200: 3, BOOM300N: 3, BOOM500: 3, BOOM600: 3, BOOM900: 3, BOOM1000: 3,
+        CRASH50: 3, CRASH99: 3, CRASH100: 3, CRASH150N: 5, CRASH200: 3, CRASH300N: 3, CRASH500: 3, CRASH600: 3, CRASH900: 3, CRASH1000: 3,
+        JD10: 2, JD25: 2, JD50: 2, JD75: 2, JD100: 2,
+        R_10: 3, R_25: 3, R_50: 4, R_75: 4, R_100: 2,
+        RB100: 1, RB200: 1, RDBEAR: 4, RDBULL: 4,
+        stpRNG: 1, stpRNG2: 1, stpRNG3: 1, stpRNG4: 1, stpRNG5: 1,
+        WLDAUD: 3, WLDEUR: 3, WLDGBP: 3, WLDUSD: 3, WLDXAU: 3,
+      };
+      globalThis.__pipToDecimals = function (val) {
+        let num = Number(val);
+        if (!Number.isFinite(num) || num <= 0) return null;
+        if (num >= 1 && Number.isInteger(num)) return num;
+        let str = String(num);
+        if (!/[eE]/.test(str) && str.includes(".")) return str.split(".")[1].length;
+        let m = num.toExponential().match(/e-(\d+)$/i);
+        return m ? parseInt(m[1], 10) : 0;
+      };
+      globalThis.__formatDerivSpot = function (val, symbol, explicitPip) {
+        if (null == val || "" === val) return val;
+        let pip =
+          (null != explicitPip ? globalThis.__pipToDecimals(explicitPip) : null) ??
+          (symbol && globalThis.__derivPipSizes ? globalThis.__derivPipSizes[symbol] : null);
+        if ("string" == typeof val) {
+          let trimmed = val.trim();
+          if (null != pip && /^-?\d+(\.\d+)?$/.test(trimmed)) {
+            let dec = (trimmed.split(".")[1] || "").length;
+            return dec < pip ? Number(trimmed).toFixed(pip) : trimmed;
+          }
+          return val;
+        }
+        if ("number" == typeof val && Number.isFinite(val)) {
+          return null != pip ? val.toFixed(pip) : String(val);
+        }
+        return String(val);
+      };
       let p = ["balance", "transaction", "proposal_open_contract"],
         b = function () {
           let e =
@@ -14272,7 +14363,25 @@ Based on last ${r} digits`,
             (0, a._)(this, "token", ""),
             (0, a._)(this, "account_id", ""),
             (0, a._)(this, "oauth_account_id_override", null),
-            (0, a._)(this, "pip_sizes", {}),
+            (0, a._)(this, "pip_sizes", {
+              frxXAGUSD: 4, frxXAUUSD: 2, frxXPDUSD: 2, frxXPTUSD: 2,
+              cryBTCUSD: 3, cryETHUSD: 5,
+              frxAUDCAD: 5, frxAUDCHF: 5, frxAUDJPY: 3, frxAUDNZD: 5, frxAUDUSD: 5,
+              frxEURAUD: 5, frxEURCAD: 5, frxEURCHF: 5, frxEURGBP: 5, frxEURJPY: 3,
+              frxEURNZD: 5, frxEURUSD: 5, frxGBPAUD: 5, frxGBPCAD: 5, frxGBPCHF: 5,
+              frxGBPJPY: 3, frxGBPNZD: 5, frxGBPUSD: 5, frxNZDJPY: 3, frxNZDUSD: 5,
+              frxUSDCAD: 5, frxUSDCHF: 5, frxUSDJPY: 3, frxUSDMXN: 4, frxUSDPLN: 4,
+              OTC_AEX: 2, OTC_AS51: 2, OTC_DJI: 2, OTC_FCHI: 2, OTC_FTSE: 2, OTC_GDAXI: 2,
+              OTC_HSI: 2, OTC_N225: 2, OTC_NDX: 2, OTC_SPC: 2, OTC_SSMI: 2, OTC_SX5E: 2,
+              "1HZ10V": 2, "1HZ15V": 3, "1HZ25V": 2, "1HZ30V": 3, "1HZ50V": 2, "1HZ75V": 2, "1HZ90V": 3, "1HZ100V": 2,
+              BOOM50: 3, BOOM99: 3, BOOM100: 3, BOOM150N: 5, BOOM200: 3, BOOM300N: 3, BOOM500: 3, BOOM600: 3, BOOM900: 3, BOOM1000: 3,
+              CRASH50: 3, CRASH99: 3, CRASH100: 3, CRASH150N: 5, CRASH200: 3, CRASH300N: 3, CRASH500: 3, CRASH600: 3, CRASH900: 3, CRASH1000: 3,
+              JD10: 2, JD25: 2, JD50: 2, JD75: 2, JD100: 2,
+              R_10: 3, R_25: 3, R_50: 4, R_75: 4, R_100: 2,
+              RB100: 1, RB200: 1, RDBEAR: 4, RDBULL: 4,
+              stpRNG: 1, stpRNG2: 1, stpRNG3: 1, stpRNG4: 1, stpRNG5: 1,
+              WLDAUD: 3, WLDEUR: 3, WLDGBP: 3, WLDUSD: 3, WLDXAU: 3,
+            }),
             (0, a._)(this, "account_info", {}),
             (0, a._)(this, "is_running", !1),
             (0, a._)(this, "subscriptions", []),
@@ -14420,7 +14529,7 @@ Based on last ${r} digits`,
                 this,
               ).then((e) => {
                 let { active_symbols: t = [], error: n = {} } = e,
-                  a = {};
+                  a = { ...(globalThis.__derivPipSizes || this.pip_sizes || {}) };
                 return (
                   t.length && (this.has_active_symbols = !0),
                   t.forEach((e) => {
@@ -14431,12 +14540,12 @@ Based on last ${r} digits`,
                       pip_size: l,
                     } = e,
                       o = t || n,
-                      s = i ?? l;
-                    o &&
-                      null != s &&
-                      (a[o] = +(+s).toExponential().substring(3));
+                      s = i ?? l,
+                      r = globalThis.__pipToDecimals ? globalThis.__pipToDecimals(s) : null;
+                    o && null != r && (a[o] = r);
                   }),
                   (this.pip_sizes = a),
+                  (globalThis.__derivPipSizes = a),
                   (this.active_symbols = t.map((e) => ({
                     ...e,
                     symbol: e.symbol || e.underlying_symbol,
@@ -15059,23 +15168,46 @@ Based on last ${r} digits`,
         },
         x = (e) => y(k(e)),
         N = (e) => {
-          var t, n;
-          let a = y(k(e)),
+          let u =
+            "string" == typeof (null == e ? void 0 : e.entry_tick_display_value)
+              ? e.entry_tick_display_value
+              : "string" == typeof (null == e ? void 0 : e.entry_spot_display_value)
+                ? e.entry_spot_display_value
+                : "string" == typeof (null == e ? void 0 : e.entry_spot)
+                  ? e.entry_spot
+                  : "string" == typeof (null == e ? void 0 : e.entry_tick)
+                    ? e.entry_tick
+                    : void 0,
+            d =
+              "string" == typeof (null == e ? void 0 : e.exit_tick_display_value)
+                ? e.exit_tick_display_value
+                : "string" == typeof (null == e ? void 0 : e.exit_spot_display_value)
+                  ? e.exit_spot_display_value
+                  : "string" == typeof (null == e ? void 0 : e.sell_spot_display_value)
+                    ? e.sell_spot_display_value
+                    : "string" == typeof (null == e ? void 0 : e.exit_spot)
+                      ? e.exit_spot
+                      : "string" == typeof (null == e ? void 0 : e.exit_tick)
+                        ? e.exit_tick
+                        : "string" == typeof (null == e ? void 0 : e.sell_spot)
+                          ? e.sell_spot
+                          : void 0,
+            a = y(k(e)),
             i = a.exit_spot ?? a.sell_spot,
             l = a.exit_spot_time ?? a.sell_spot_time,
             o = a.entry_spot ?? a.entry_tick,
+            c = a.underlying ?? a.underlying_symbol ?? a.symbol,
+            m = a.pip_size ?? a.pip,
             s =
-              a.entry_tick_display_value ??
-              a.entry_spot_display_value ??
-              (null === (t = o ?? void 0) || void 0 === t
-                ? void 0
-                : t.toString()),
+              u ??
+              (globalThis.__formatDerivSpot
+                ? globalThis.__formatDerivSpot(o, c, m)
+                : void 0 === o ? void 0 : o.toString()),
             r =
-              a.exit_tick_display_value ??
-              a.sell_spot_display_value ??
-              (null === (n = i ?? void 0) || void 0 === n
-                ? void 0
-                : n.toString());
+              d ??
+              (globalThis.__formatDerivSpot
+                ? globalThis.__formatDerivSpot(i, c, m)
+                : void 0 === i ? void 0 : i.toString());
           return {
             ...a,
             entry_tick: a.entry_tick ?? o,
@@ -15089,6 +15221,7 @@ Based on last ${r} digits`,
             entry_tick_display_value: s,
             exit_tick_display_value: r,
             entry_spot_display_value: a.entry_spot_display_value ?? s,
+            exit_spot_display_value: a.exit_spot_display_value ?? r,
             sell_spot_display_value: a.sell_spot_display_value ?? r,
           };
         },
@@ -25892,18 +26025,36 @@ Based on last ${r} digits`,
                 : null === (t = n.client) || void 0 === t
                   ? void 0
                   : t.loginid,
-            p =
-              e.entry_tick_display_value ??
-              e.entry_spot_display_value ??
-              e.entry_tick ??
-              e.entry_spot,
-            b =
-              e.exit_tick_display_value ??
-              e.exit_spot_display_value ??
-              e.sell_spot_display_value ??
-              e.exit_tick ??
-              e.exit_spot ??
-              e.sell_spot,
+            p = globalThis.__formatDerivSpot
+              ? globalThis.__formatDerivSpot(
+                  e.entry_tick_display_value ??
+                    e.entry_spot_display_value ??
+                    e.entry_tick ??
+                    e.entry_spot,
+                  e.underlying ?? e.underlying_symbol ?? e.symbol,
+                  e.pip_size ?? e.pip,
+                )
+              : e.entry_tick_display_value ??
+                e.entry_spot_display_value ??
+                e.entry_tick ??
+                e.entry_spot,
+            b = globalThis.__formatDerivSpot
+              ? globalThis.__formatDerivSpot(
+                  e.exit_tick_display_value ??
+                    e.exit_spot_display_value ??
+                    e.sell_spot_display_value ??
+                    e.exit_tick ??
+                    e.exit_spot ??
+                    e.sell_spot,
+                  e.underlying ?? e.underlying_symbol ?? e.symbol,
+                  e.pip_size ?? e.pip,
+                )
+              : e.exit_tick_display_value ??
+                e.exit_spot_display_value ??
+                e.sell_spot_display_value ??
+                e.exit_tick ??
+                e.exit_spot ??
+                e.sell_spot,
             f = e.entry_tick_time ?? e.entry_spot_time,
             h = e.exit_tick_time ?? e.exit_spot_time ?? e.sell_spot_time,
             v = {
@@ -30626,7 +30777,7 @@ Based on last ${r} digits`,
           980: "1f1ed9fd",
           993: "26688fbc",
         }[e] +
-        ".js?v=zonetraders_layout_v6"
+        ".js?v=zonetraders_layout_v7"
       );
     }),
     (n.miniCssF = function (e) {
