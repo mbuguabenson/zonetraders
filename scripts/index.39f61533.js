@@ -4732,296 +4732,278 @@
         o = n(63387),
         s = n.n(o);
       n(12199);
-      let r = (e) => Math.abs(43758.5453 * Math.sin(127.1 * e + 311.7)) % 1;
-      let d =
-        ((a = 50),
-          Array.from({ length: 40 }, (e, t) => {
-            let n = a,
-              i = Math.max(6, Math.min(94, n + (r(7 * t) - 0.47) * 16)),
-              l = Math.abs(i - n),
-              o = Math.min(97, Math.max(n, i) + r(11 * t) * (0.9 * l + 5)),
-              s = Math.max(3, Math.min(n, i) - r(13 * t) * (0.9 * l + 5));
-            return (
-              (a = i),
-              {
-                highY: 100 - o,
-                bodyTopY: 100 - Math.max(n, i),
-                bodyH: Math.max(0.8, Math.abs(i - n)),
-                bodyBotY: 100 - Math.min(n, i),
-                lowY: 100 - s,
-                green: i >= n,
-              }
-            );
-          })),
-        c = [...d, ...d],
-        u = 3680,
-        m = Array.from({ length: 14 }, (e, t) => ({
-          left: `${(94 * r(23 * t) + 3).toFixed(1)}%`,
-          delay: `${(9 * r(29 * t)).toFixed(2)}s`,
-          duration: `${(7 * r(31 * t) + 10).toFixed(2)}s`,
-          size: `${(1.6 * r(37 * t) + 0.85).toFixed(2)}rem`,
-          opacity: +(0.09 * r(41 * t) + 0.03).toFixed(3),
-          color: r(53 * t) > 0.5 ? "#00d4aa" : "#ff4757",
-        })),
-        _ = [
-          "Connecting to Volatility Markets",
-          "Analyzing Tick Data",
-          "Optimizing AI Bots",
-          "Scanning Trade Signals",
-          "Loading Analytics Engine",
-          "Initializing Speed Bot",
+      let ztLoadSteps = [
+          "Connecting to Deriv Markets",
+          "Loading Bot Workspace",
+          "Syncing Signal Scanners",
+          "Preparing Live Execution",
         ],
-        p = [
-          { symbol: "BTC/USD", price: "67,234.50", change: "+2.4%", up: !0 },
-          { symbol: "ETH/USD", price: "3,456.20", change: "+1.8%", up: !0 },
-          { symbol: "EUR/USD", price: "1.0876", change: "-0.3%", up: !1 },
-          { symbol: "GBP/USD", price: "1.2654", change: "+0.5%", up: !0 },
-          { symbol: "GOLD", price: "2,345.80", change: "+0.9%", up: !0 },
-          { symbol: "XRP/USD", price: "0.6234", change: "-1.2%", up: !1 },
+        ztLoadMarkets = [
           { symbol: "V10 (1s)", price: "1,204.50", change: "+3.1%", up: !0 },
           { symbol: "V25 (1s)", price: "8,901.25", change: "-0.7%", up: !1 },
+          { symbol: "V50 (1s)", price: "24,118.40", change: "+1.9%", up: !0 },
           { symbol: "V75 (1s)", price: "54,320.10", change: "+4.2%", up: !0 },
-          { symbol: "SOL/USD", price: "178.34", change: "+5.1%", up: !0 },
-          { symbol: "OIL/USD", price: "82.47", change: "-1.5%", up: !1 },
+          { symbol: "V100 (1s)", price: "10,642.80", change: "+1.4%", up: !0 },
+          { symbol: "BTC/USD", price: "67,234.50", change: "+2.4%", up: !0 },
+          { symbol: "EUR/USD", price: "1.0876", change: "-0.3%", up: !1 },
+          { symbol: "GOLD", price: "2,345.80", change: "+0.9%", up: !0 },
         ],
-        b = [
-          { icon: "\uD83D\uDCCA", label: "Advanced Charts" },
-          { icon: "\uD83E\uDD16", label: "Trading Bots" },
-          { icon: "\uD83D\uDD01", label: "Copy Trading" },
+        ztLoadPillars = [
+          {
+            label: "Smart Charts",
+            icon: (0, i.jsxs)("svg", {
+              width: "16",
+              height: "16",
+              viewBox: "0 0 24 24",
+              fill: "none",
+              stroke: "currentColor",
+              strokeWidth: "2",
+              strokeLinecap: "round",
+              strokeLinejoin: "round",
+              children: [
+                (0, i.jsx)("path", { d: "M3 3v18h18" }),
+                (0, i.jsx)("path", { d: "m19 9-5 5-4-4-3 3" }),
+              ],
+            }),
+          },
+          {
+            label: "Automated Bots",
+            icon: (0, i.jsxs)("svg", {
+              width: "16",
+              height: "16",
+              viewBox: "0 0 24 24",
+              fill: "none",
+              stroke: "currentColor",
+              strokeWidth: "2",
+              strokeLinecap: "round",
+              strokeLinejoin: "round",
+              children: [
+                (0, i.jsx)("rect", { x: "3", y: "8", width: "18", height: "12", rx: "3" }),
+                (0, i.jsx)("path", { d: "M12 2v6" }),
+                (0, i.jsx)("circle", { cx: "9", cy: "14", r: "1" }),
+                (0, i.jsx)("circle", { cx: "15", cy: "14", r: "1" }),
+              ],
+            }),
+          },
+          {
+            label: "Live Analytics",
+            icon: (0, i.jsxs)("svg", {
+              width: "16",
+              height: "16",
+              viewBox: "0 0 24 24",
+              fill: "none",
+              stroke: "currentColor",
+              strokeWidth: "2",
+              strokeLinecap: "round",
+              strokeLinejoin: "round",
+              children: [
+                (0, i.jsx)("path", { d: "M12 20V10" }),
+                (0, i.jsx)("path", { d: "M18 20V4" }),
+                (0, i.jsx)("path", { d: "M6 20v-4" }),
+              ],
+            }),
+          },
         ],
         f = (e) => {
           let { is_fullscreen: t = !0, className: n } = e,
             [a, o] = (0, l.useState)(0),
-            [r, d] = (0, l.useState)(0);
+            [r, d] = (0, l.useState)(14);
           return (
             (0, l.useEffect)(() => {
-              let e = setInterval(() => o((e) => (e + 1) % _.length), 2200),
-                t = setInterval(() => d((e) => (e >= 100 ? 0 : e + 1.2)), 30);
+              if (!t) return;
+              let e = setInterval(() => o((e) => (e + 1) % ztLoadSteps.length), 1800),
+                n = setInterval(() => {
+                  d((e) => (e >= 96 ? 96 : +(e + Math.max(0.45, (97 - e) * 0.045)).toFixed(1)));
+                }, 45);
               return () => {
-                (clearInterval(e), clearInterval(t));
+                (clearInterval(e), clearInterval(n));
               };
-            }, []),
-            (0, i.jsxs)("div", {
-              className: s()("cl", n, { "cl--fullscreen": t }),
-              children: [
-                (0, i.jsx)("div", { className: "cl__grid" }),
-                (0, i.jsx)("div", {
-                  className: "cl__chart-bg",
-                  children: (0, i.jsx)("div", {
-                    className: "cl__chart-scroll",
-                    style: { width: 2 * u, "--loop-px": `-${u}px` },
-                    children: c.map((e, t) =>
-                      (0, i.jsxs)(
-                        "div",
-                        {
-                          className: `cl__cc cl__cc--${e.green ? "bull" : "bear"}`,
-                          style: { left: 92 * t },
-                          children: [
-                            (0, i.jsx)("div", {
-                              className: "cl__cc-wick",
-                              style: {
-                                top: `${e.highY}%`,
-                                height: `${e.bodyTopY - e.highY}%`,
-                              },
-                            }),
-                            (0, i.jsx)("div", {
-                              className: "cl__cc-body",
-                              style: {
-                                top: `${e.bodyTopY}%`,
-                                height: `${e.bodyH}%`,
-                              },
-                            }),
-                            (0, i.jsx)("div", {
-                              className: "cl__cc-wick",
-                              style: {
-                                top: `${e.bodyBotY}%`,
-                                height: `${e.lowY - e.bodyBotY}%`,
-                              },
-                            }),
-                          ],
-                        },
-                        t,
-                      ),
-                    ),
-                  }),
-                }),
-                (0, i.jsx)("div", {
-                  className: "cl__dollars",
-                  children: m.map((e, t) =>
-                    (0, i.jsx)(
-                      "span",
-                      {
-                        className: "cl__dollar",
-                        style: {
-                          left: e.left,
-                          fontSize: e.size,
-                          color: e.color,
-                          "--op": e.opacity,
-                          animationDelay: e.delay,
-                          animationDuration: e.duration,
-                        },
-                        children: "$",
-                      },
-                      t,
-                    ),
-                  ),
-                }),
-                (0, i.jsx)("div", { className: "cl__vignette" }),
-                (0, i.jsx)("div", {
-                  className: "cl__ticker",
-                  children: (0, i.jsx)("div", {
-                    className: "cl__ticker-track",
-                    children: [...p, ...p].map((e, t) =>
-                      (0, i.jsxs)(
-                        "span",
-                        {
-                          className: "cl__ticker-item",
-                          children: [
-                            (0, i.jsx)("span", {
-                              className: "cl__ticker-symbol",
-                              children: e.symbol,
-                            }),
-                            (0, i.jsx)("span", {
-                              className: "cl__ticker-price",
-                              children: e.price,
-                            }),
-                            (0, i.jsxs)("span", {
-                              className: `cl__ticker-change cl__ticker-change--${e.up ? "up" : "down"}`,
-                              children: [e.up ? "▲" : "▼", " ", e.change],
-                            }),
-                          ],
-                        },
-                        t,
-                      ),
-                    ),
-                  }),
-                }),
-                (0, i.jsxs)("div", {
-                  className: "cl__card",
+            }, [t]),
+            t
+              ? (0, i.jsxs)("div", {
+                  className: s()("zt-loader", n, "zt-loader--fullscreen"),
                   children: [
+                    (0, i.jsx)("div", { className: "zt-loader__aurora zt-loader__aurora--one" }),
+                    (0, i.jsx)("div", { className: "zt-loader__aurora zt-loader__aurora--two" }),
+                    (0, i.jsx)("div", { className: "zt-loader__grid" }),
+                    (0, i.jsx)("svg", {
+                      className: "zt-loader__wave",
+                      viewBox: "0 0 1200 220",
+                      preserveAspectRatio: "none",
+                      "aria-hidden": "true",
+                      children: (0, i.jsx)("path", {
+                        d: "M0,165 C140,110 220,185 360,130 C500,75 610,160 760,95 C900,35 1030,130 1200,70",
+                        fill: "none",
+                        stroke: "url(#ztWaveGrad)",
+                        strokeWidth: "2.5",
+                      }),
+                    }),
+                    (0, i.jsxs)("svg", {
+                      width: "0",
+                      height: "0",
+                      style: { position: "absolute" },
+                      "aria-hidden": "true",
+                      children: (0, i.jsx)("defs", {
+                        children: (0, i.jsxs)("linearGradient", {
+                          id: "ztWaveGrad",
+                          x1: "0%",
+                          y1: "0%",
+                          x2: "100%",
+                          y2: "0%",
+                          children: [
+                            (0, i.jsx)("stop", { offset: "0%", stopColor: "#14b8a6", stopOpacity: "0.08" }),
+                            (0, i.jsx)("stop", { offset: "50%", stopColor: "#38bdf8", stopOpacity: "0.42" }),
+                            (0, i.jsx)("stop", { offset: "100%", stopColor: "#22c55e", stopOpacity: "0.1" }),
+                          ],
+                        }),
+                      }),
+                    }),
                     (0, i.jsxs)("div", {
-                      className: "cl__logo-area",
+                      className: "zt-loader__card",
                       children: [
                         (0, i.jsxs)("div", {
-                          className: "cl__logo",
+                          className: "zt-loader__top-pill",
                           children: [
-                            (0, i.jsx)("span", {
-                              className: "cl__logo-db",
-                              children: "Zone",
-                            }),
-                            (0, i.jsx)("span", {
-                              className: "cl__logo-traders",
-                              children: "Traders",
-                            }),
+                            (0, i.jsx)("span", { className: "zt-loader__live-dot" }),
+                            (0, i.jsx)("span", { children: "ZONETRADERS ENGINE" }),
+                            (0, i.jsx)("span", { className: "zt-loader__pill-tag", children: "LIVE" }),
                           ],
                         }),
                         (0, i.jsxs)("div", {
-                          className: "cl__logo-meta",
+                          className: "zt-loader__brand",
                           children: [
-                            (0, i.jsx)("span", {
-                              className: "cl__hub-label",
-                              children: "TRADING HUB",
-                            }),
-                            (0, i.jsxs)("span", {
-                              className: "cl__live-badge",
+                            (0, i.jsxs)("div", {
+                              className: "zt-loader__emblem",
                               children: [
-                                (0, i.jsx)("span", {
-                                  className: "cl__live-dot",
+                                (0, i.jsx)("span", { className: "zt-loader__ring" }),
+                                (0, i.jsx)("img", {
+                                  src: "/images/zonetraders-logo.png",
+                                  alt: "Zonetraders",
+                                  className: "zt-loader__logo-img",
                                 }),
-                                "LIVE",
+                              ],
+                            }),
+                            (0, i.jsxs)("div", {
+                              className: "zt-loader__wordmark",
+                              children: [
+                                (0, i.jsx)("span", { className: "zt-loader__word-zone", children: "Zone" }),
+                                (0, i.jsx)("span", { className: "zt-loader__word-traders", children: "Traders" }),
                               ],
                             }),
                           ],
                         }),
-                      ],
-                    }),
-                    (0, i.jsx)("div", { className: "cl__divider" }),
-                    (0, i.jsxs)("div", {
-                      className: "cl__welcome",
-                      children: [
-                        (0, i.jsx)("h2", {
-                          className: "cl__welcome-title",
-                          children: "Welcome to Zonetraders",
+                        (0, i.jsxs)("div", {
+                          className: "zt-loader__welcome",
+                          children: [
+                            (0, i.jsx)("h2", {
+                              className: "zt-loader__title",
+                              children: "Welcome to Zonetraders",
+                            }),
+                            (0, i.jsx)("p", {
+                              className: "zt-loader__subtitle",
+                              children: "Precision bots, live analytics, and smart market execution.",
+                            }),
+                          ],
                         }),
-                        (0, i.jsx)("p", {
-                          className: "cl__welcome-sub",
-                          children: "Empowering your financial journey.",
+                        (0, i.jsxs)("div", {
+                          className: "zt-loader__progress-wrap",
+                          children: [
+                            (0, i.jsxs)("div", {
+                              className: "zt-loader__status-row",
+                              children: [
+                                (0, i.jsxs)("div", {
+                                  className: "zt-loader__status",
+                                  children: [
+                                    (0, i.jsx)("span", { className: "zt-loader__spinner" }),
+                                    (0, i.jsxs)("span", { children: [ztLoadSteps[a], "..."] }),
+                                  ],
+                                }),
+                                (0, i.jsxs)("span", {
+                                  className: "zt-loader__pct",
+                                  children: [Math.round(r), "%"],
+                                }),
+                              ],
+                            }),
+                            (0, i.jsx)("div", {
+                              className: "zt-loader__track",
+                              children: (0, i.jsx)("div", {
+                                className: "zt-loader__fill",
+                                style: { width: `${r}%` },
+                              }),
+                            }),
+                            (0, i.jsx)("div", {
+                              className: "zt-loader__steps",
+                              children: ztLoadSteps.map((e, t) =>
+                                (0, i.jsx)(
+                                  "span",
+                                  {
+                                    className: `zt-loader__step${t <= a ? " is-active" : ""}`,
+                                  },
+                                  e,
+                                ),
+                              ),
+                            }),
+                          ],
                         }),
-                      ],
-                    }),
-                    (0, i.jsxs)("div", {
-                      className: "cl__progress-row",
-                      children: [
                         (0, i.jsx)("div", {
-                          className: "cl__bar-track",
-                          children: (0, i.jsx)("div", {
-                            className: "cl__bar-fill",
-                            style: { width: `${r}%` },
-                          }),
-                        }),
-                        (0, i.jsxs)("span", {
-                          className: "cl__bar-pct",
-                          children: [Math.round(r), "%"],
+                          className: "zt-loader__pillars",
+                          children: ztLoadPillars.map((e) =>
+                            (0, i.jsxs)(
+                              "div",
+                              {
+                                className: "zt-loader__pillar",
+                                children: [
+                                  (0, i.jsx)("span", {
+                                    className: "zt-loader__pillar-icon",
+                                    children: e.icon,
+                                  }),
+                                  (0, i.jsx)("span", {
+                                    className: "zt-loader__pillar-label",
+                                    children: e.label,
+                                  }),
+                                ],
+                              },
+                              e.label,
+                            ),
+                          ),
                         }),
                       ],
                     }),
-                    (0, i.jsxs)(
-                      "div",
-                      {
-                        className: "cl__message",
-                        children: [
-                          (0, i.jsx)("span", { className: "cl__spinner" }),
-                          (0, i.jsxs)("span", {
-                            className: "cl__msg-text",
-                            children: [_[a], "..."],
-                          }),
-                        ],
-                      },
-                      a,
-                    ),
                     (0, i.jsx)("div", {
-                      className: "cl__dots",
-                      children: _.map((e, t) =>
-                        (0, i.jsx)(
-                          "span",
-                          {
-                            className: `cl__dot${t === a ? " cl__dot--active" : ""}`,
-                          },
-                          t,
+                      className: "zt-loader__ticker",
+                      children: (0, i.jsx)("div", {
+                        className: "zt-loader__ticker-track",
+                        children: [...ztLoadMarkets, ...ztLoadMarkets].map((e, t) =>
+                          (0, i.jsxs)(
+                            "span",
+                            {
+                              className: "zt-loader__ticker-item",
+                              children: [
+                                (0, i.jsx)("span", {
+                                  className: "zt-loader__ticker-sym",
+                                  children: e.symbol,
+                                }),
+                                (0, i.jsx)("span", {
+                                  className: "zt-loader__ticker-price",
+                                  children: e.price,
+                                }),
+                                (0, i.jsxs)("span", {
+                                  className: `zt-loader__ticker-chg is-${e.up ? "up" : "down"}`,
+                                  children: [e.up ? "▲" : "▼", " ", e.change],
+                                }),
+                              ],
+                            },
+                            t,
+                          ),
                         ),
-                      ),
-                    }),
-                    (0, i.jsx)("div", {
-                      className: "cl__features",
-                      children: b.map((e, t) =>
-                        (0, i.jsxs)(
-                          "div",
-                          {
-                            className: "cl__feature",
-                            children: [
-                              (0, i.jsx)("div", {
-                                className: "cl__feature-icon-wrap",
-                                children: e.icon,
-                              }),
-                              (0, i.jsx)("span", {
-                                className: "cl__feature-label",
-                                children: e.label,
-                              }),
-                            ],
-                          },
-                          t,
-                        ),
-                      ),
-                    }),
-                    (0, i.jsx)("p", {
-                      className: "cl__footer-text",
-                      children:
-                        "Preparing a seamless trading experience for you",
+                      }),
                     }),
                   ],
-                }),
-              ],
-            })
+                })
+              : (0, i.jsx)("span", {
+                  className: s()("zt-loader-inline", n),
+                  "aria-label": "Loading",
+                })
           );
         };
     },
@@ -30777,7 +30759,7 @@ Based on last ${r} digits`,
           980: "1f1ed9fd",
           993: "26688fbc",
         }[e] +
-        ".js?v=zonetraders_layout_v7"
+        ".js?v=zonetraders_layout_v11"
       );
     }),
     (n.miniCssF = function (e) {
